@@ -66,6 +66,7 @@ test('Pages stages only active word and example audio; archived MP3 bytes remain
     await writeJson('englex-examples-ryan-index.json',{version:1,provider:'Microsoft Edge',source:'generated',voice:'en-GB-RyanNeural',recordings:{[A]:{textSha256:examples.examples[A].textSha256,audioSha256:audioSha,path,duration:2}}});
     await write(`audio/englex-ryan/${A}.mp3`,audio);await write(path,audio);await write('audio/archive/old.mp3','untouched archive');await write('index.html','app');await write('preview.html','<audio src="./audio/previews/current.mp3"></audio>');await write('audio/previews/current.mp3',audio);
     for(const name of ['manifest.webmanifest','cefr.mjs','cefr-data.mjs','cefr-attribution.html'])await write(name,'fixture');
+    await writeJson('word-audio-corrections.json',{});
     const result=await preparePages(dist,output);
     const worker=await readFile(join(output,'sw.js'),'utf8');
     assert.ok(worker.includes('cefr-data.mjs') && !worker.includes('/*__POCKET_OFFLINE_RELEASE__*/null'));
@@ -73,6 +74,23 @@ test('Pages stages only active word and example audio; archived MP3 bytes remain
     assert.equal(await readFile(join(dist,'audio/archive/old.mp3'),'utf8'),'untouched archive');
     await assert.rejects(readFile(join(output,'audio/archive/old.mp3')), {code:'ENOENT'});
     assert.deepEqual(await readFile(join(output,path)),audio);
+    const word=current.cards[0].word, textSha256=sha256(word);
+    const revised=`audio/englex-corrections-ryan/${A}-${textSha256.slice(0,20)}-ryan-v1.mp3`;
+    await writeJson('word-audio-corrections.json',{[A]:{word,textSha256}});
+    assert.deepEqual((await activeAssets(dist,{requireReady:false})).missingWords,[A]);
+    await assert.rejects(preparePages(dist,output),/not ready/);
+    await write(revised,audio);
+    await writeJson('englex-corrections-ryan-index.json',{version:1,provider:'Microsoft Edge',source:'generated',voice:'en-GB-RyanNeural',recordings:{[A]:{textSha256,audioSha256:audioSha,path:revised,duration:1}}});
+    await preparePages(dist,output);
+    assert.deepEqual(await readFile(join(output,revised)),audio);
+    await assert.rejects(readFile(join(output,`audio/englex-ryan/${A}.mp3`)),{code:'ENOENT'});
+    const updatedWorker=await readFile(join(output,'sw.js'),'utf8');
+    const release=JSON.parse(updatedWorker.match(/^const release = (.+);$/m)[1]);
+    assert.deepEqual(release.retiredWordIds,[A]);
+    assert.ok(release.assets.some(([name])=>name==='word-audio-corrections.json'));
+    assert.deepEqual(release.assets.filter(([name])=>name.endsWith('.mp3')),[
+      [revised,'sha256-'+Buffer.from(audioSha,'hex').toString('base64')]
+    ]);
     await writeJson('englex-examples-ryan-index.json',{version:1,provider:'Microsoft Edge',source:'generated',voice:'en-GB-RyanNeural',recordings:{}});
     assert.equal((await activeAssets(dist,{requireReady:false})).missingExamples.length,1);
     await assert.rejects(preparePages(dist,output),/not ready/);

@@ -2503,6 +2503,8 @@ bbee615d250a50da35e7
 a16c7123edbe3559af76
 55d880952be3f4c9cd4b
 c30342b2e32fdde13d2d
+7c5389b276d96fd69e4e
+0287c1a3ef5edcd56b43
 `.trim().split(/\s+/),
   M: `
 b9d59e8c13b058179915
@@ -7719,6 +7721,13 @@ daf0d90591ac1991db0b
 9e1b2ef700f5ed26a233
 c0c5ae9eb92b22ac7095
 71ef329eccb2fd839314
+d46a223b5db0d04e4e55
+3f6d7771dca16b5dafb2
+36c7ce2f7e01ea34eb68
+33b06305cbb17d104aaf
+d11b24a1e9a9be69ade1
+073d3508d28e2c98da75
+bfbbea51188b2fa7c961
 `.trim().split(/\s+/),
   H: `
 314899adeb45b575fa89
@@ -8508,20 +8517,10 @@ ad2b0cd801189186d32e
 4c73b1a57f12c21f1a19
 8dbb5e7591f55f05a367
 54ec607be36cee2353cf
-`.trim().split(/\s+/),
-  U: `
-d46a223b5db0d04e4e55
-7c5389b276d96fd69e4e
-3f6d7771dca16b5dafb2
-36c7ce2f7e01ea34eb68
-33b06305cbb17d104aaf
-d11b24a1e9a9be69ade1
-073d3508d28e2c98da75
-0287c1a3ef5edcd56b43
-bfbbea51188b2fa7c961
 38ceff2bf992080eecd4
 ae90182f2b39f898ef81
-`.trim().split(/\s+/)
+`.trim().split(/\s+/),
+  U: []
 };
 
 // ID, EnglishCue level, dataset, entry and definition fingerprint.

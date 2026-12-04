@@ -10,6 +10,8 @@ export const CHONISHVILI_A_MANIFEST = 'fish-chonishvili-a-v1-index.json';
 export const CHONISHVILI_CLEAN_MANIFEST = 'fish-chonishvili-a-clean-v1-index.json';
 export const ENGLEX_AI_MANIFEST = 'englex-ai-index.json';
 export const ENGLEX_RYAN_MANIFEST = 'englex-ryan-index.json';
+export const WORD_AUDIO_CORRECTIONS = 'word-audio-corrections.json';
+export const CORRECTED_RYAN_MANIFEST = 'englex-corrections-ryan-index.json';
 export const ENGLEX_RYAN_VOICE = 'en-GB-RyanNeural';
 export const SOFT_VOICE_MANIFEST = 'audio-index.json';
 
@@ -66,15 +68,31 @@ export function validateSoftVoiceManifest(raw,validIds) {
   return new Set(raw.cards);
 }
 
-export function voiceCardIds(voiceURI,{englexRecordings=new Map(),englexRyanIds=new Set()}={}) {
-  if(voiceURI===ENGLEX_AI_VOICE_URI)return new Set([...englexRecordings.keys(),...englexRyanIds]);
+export function validateWordAudioCorrections(raw) {
+  if(!raw || typeof raw!=='object' || Array.isArray(raw))return null;
+  const targets=new Map();
+  for(const [id,target] of Object.entries(raw)){
+    if(!/^[a-f0-9]{20}$/.test(id) || !target || typeof target.word!=='string' || !target.word.trim() ||
+       !/^[a-f0-9]{64}$/.test(target.textSha256 || ''))return null;
+    const path=`audio/englex-corrections-ryan/${id}-${target.textSha256.slice(0,20)}-ryan-v1.mp3`;
+    targets.set(id,{word:target.word,textSha256:target.textSha256,path});
+  }
+  return targets;
+}
+
+export function voiceCardIds(voiceURI,{englexRecordings=new Map(),englexRyanIds=new Set(),wordAudioCorrections}={}) {
+  if(voiceURI===ENGLEX_AI_VOICE_URI && wordAudioCorrections!==null)return new Set([...englexRecordings.keys(),...englexRyanIds,...(wordAudioCorrections?.keys() || [])]);
   return new Set();
 }
 
-export function recordingForVoice({cardId,voiceURI,englexRecordings=new Map(),englexRyanIds=new Set(),failedRecordings=new Set()}) {
-  if(typeof cardId!=='string'||!/^[a-f0-9]{20}$/.test(cardId)||voiceURI!==ENGLEX_AI_VOICE_URI)return null;
+export function recordingForVoice({cardId,word,voiceURI,englexRecordings=new Map(),englexRyanIds=new Set(),wordAudioCorrections,failedRecordings=new Set()}) {
+  if(typeof cardId!=='string'||!/^[a-f0-9]{20}$/.test(cardId)||voiceURI!==ENGLEX_AI_VOICE_URI||wordAudioCorrections===null)return null;
   let path=null,key=null,source=null;
-  if(englexRecordings.has(cardId)){
+  const correction=wordAudioCorrections?.get(cardId);
+  if(correction){
+    if(correction.word!==word)return null;
+    path=correction.path;key=`${voiceURI}:corrected:${cardId}:${correction.textSha256}`;source='generated';
+  }else if(englexRecordings.has(cardId)){
     path=englexRecordings.get(cardId);key=`${voiceURI}:original:${cardId}`;source='englex-ai';
   }else if(englexRyanIds.has(cardId)){
     path=`audio/englex-ryan/${cardId}.mp3?v=ryan-v1`;key=`${voiceURI}:generated:${cardId}`;source='generated';

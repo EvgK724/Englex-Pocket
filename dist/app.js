@@ -3,7 +3,7 @@ import {levelFor, levelDescription, levelCounts} from './cefr.mjs?v=levels-20261
 import {EXAMPLES_MANIFEST, EXAMPLES_AUDIO_MANIFEST, exampleForCard, validateExamples, validateExampleAudio} from './examples.mjs?v=examples-20261025';
 import {RecordedSpeech} from './recorded-speech.mjs';
 import {assetUrl} from './paths.mjs';
-import {VOICE_OPTIONS, VOICE_PREFERENCE_VERSION, ENGLEX_AI_VOICE_URI, ENGLEX_AI_MANIFEST, ENGLEX_RYAN_MANIFEST, migrateVoicePreference, validateEnglexAIManifest, validateEnglexRyanManifest, voiceCardIds, recordingForVoice} from './voice-options.mjs?v=ryan-only-1';
+import {VOICE_OPTIONS, VOICE_PREFERENCE_VERSION, ENGLEX_AI_VOICE_URI, ENGLEX_AI_MANIFEST, ENGLEX_RYAN_MANIFEST, WORD_AUDIO_CORRECTIONS, migrateVoicePreference, validateEnglexAIManifest, validateEnglexRyanManifest, validateWordAudioCorrections, voiceCardIds, recordingForVoice} from './voice-options.mjs?v=word-corrections-1';
 
 const $ = id => document.getElementById(id);
 const icons = {
@@ -35,6 +35,7 @@ let currentId=null;
 let searchBookmark=null;
 let mobileResultsOpen=false;
 let englexRecordings=new Map(),englexRyanIds=new Set();
+state.wordAudioCorrections=null;
 let examples=new Map(),exampleRecordings=new Map(),exampleManifestRequest=null,shownExampleKey=null,playingExampleKey=null;
 const voiceLoadStatus=new Map(VOICE_OPTIONS.map(voice=>[voice.uri,'loading']));
 const COLLECTION_REFRESH_DELAY=60_000;
@@ -279,14 +280,14 @@ function refreshExamples(){
   return exampleManifestRequest;
 }
 
-function voiceData(){return {englexRecordings,englexRyanIds};}
+function voiceData(){return {englexRecordings,englexRyanIds,wordAudioCorrections:state.wordAudioCorrections};}
 function selectedVoice(){return VOICE_OPTIONS.find(voice=>voice.uri===state.voiceURI)||VOICE_OPTIONS[0];}
 function refreshVoices(){
   const select=$('voice-select');select.replaceChildren(...VOICE_OPTIONS.map(voice=>new Option(voice.label,voice.uri)));select.value=state.voiceURI;
   updateCardVoiceNote();updateVoiceCoverage();
 }
 // A failed request is retryable; it does not remove a published Ryan recording.
-function getRecording(card){return recordingForVoice({cardId:card?.id,voiceURI:state.voiceURI,...voiceData()});}
+function getRecording(card){return recordingForVoice({cardId:card?.id,word:card?.word,voiceURI:state.voiceURI,...voiceData()});}
 function canPlayRecording(card){return !!getRecording(card);}
 function updateVoiceCoverage(){
   const count=n=>n.toLocaleString('ru-RU');
@@ -297,7 +298,7 @@ function updateVoiceCoverage(){
 function updateCardVoiceNote(){
   const recording=getRecording(current());
   let status=recording?'Выбран для всей коллекции.':voiceLoadStatus.get(state.voiceURI)==='loading'?'Загружаем доступные записи…':'Запись Ryan для этой карточки пока недоступна.';
-  const candidate=recordingForVoice({cardId:current()?.id,voiceURI:state.voiceURI,...voiceData()});
+  const candidate=getRecording(current());
   if(candidate&&failedRecordings.has(candidate.key))status='Запись не загрузилась. Нажмите на динамик ещё раз.';
   $('card-voice-note').textContent=status;
   $('card-voice-note').hidden=status==='Выбран для всей коллекции.';
@@ -496,7 +497,8 @@ function refreshVoiceManifests(){
   if(voiceManifestRequest)return voiceManifestRequest;
   const manifests=[
     {uri:ENGLEX_AI_VOICE_URI,path:ENGLEX_AI_MANIFEST,validate:validateEnglexAIManifest,previous:()=>new Set(englexRecordings.keys()),install:next=>{englexRecordings=next;}},
-    {uri:ENGLEX_AI_VOICE_URI,path:ENGLEX_RYAN_MANIFEST,validate:validateEnglexRyanManifest,previous:()=>englexRyanIds,install:next=>{englexRyanIds=next;}}
+    {uri:ENGLEX_AI_VOICE_URI,path:ENGLEX_RYAN_MANIFEST,validate:validateEnglexRyanManifest,previous:()=>englexRyanIds,install:next=>{englexRyanIds=next;}},
+    {uri:ENGLEX_AI_VOICE_URI,path:WORD_AUDIO_CORRECTIONS,validate:validateWordAudioCorrections,previous:()=>new Set(state.wordAudioCorrections?.keys()),install:next=>{state.wordAudioCorrections=next;}}
   ];
   const sourceStates=new Map(manifests.map(manifest=>[manifest.path,'loading']));
   voiceManifestRequest=Promise.allSettled(manifests.map(async manifest=>{
