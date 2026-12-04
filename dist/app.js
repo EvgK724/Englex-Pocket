@@ -1,4 +1,5 @@
-import {normalizeText, speechText, selectCards, sanitizeProgress, formatDate} from './core.mjs?v=examples-20261025';
+import {normalizeText, speechText, selectCards, sanitizeProgress, formatDate} from './core.mjs?v=levels-20261204';
+import {levelFor, levelDescription, levelCounts} from './cefr.mjs?v=levels-20261204';
 import {EXAMPLES_MANIFEST, EXAMPLES_AUDIO_MANIFEST, exampleForCard, validateExamples, validateExampleAudio} from './examples.mjs?v=examples-20261025';
 import {RecordedSpeech} from './recorded-speech.mjs';
 import {assetUrl} from './paths.mjs';
@@ -28,7 +29,7 @@ document.querySelectorAll('[data-icon]').forEach(node => {
 });
 
 const STORAGE_KEY='englex-pocket-v1';
-const state={cards:[],filtered:[],stars:new Set(),ratings:Object.create(null),query:'',kind:'all',sort:'newest',deck:'all',index:0,flipped:false,rate:.9,voiceURI:ENGLEX_AI_VOICE_URI};
+const state={cards:[],filtered:[],stars:new Set(),ratings:Object.create(null),query:'',level:'all',kind:'all',sort:'newest',deck:'all',index:0,flipped:false,rate:.9,voiceURI:ENGLEX_AI_VOICE_URI};
 let byId=new Map(),metadata=null, toastTimer,storageWarning=false;
 let currentId=null;
 let searchBookmark=null;
@@ -67,9 +68,9 @@ function syncInstalledState(){
 }
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
 function current(){return state.filtered[state.index] || null;}
-function progress(){return {version:1,recordedVoiceVersion:VOICE_PREFERENCE_VERSION,stars:[...state.stars],ratings:state.ratings,currentId:searchBookmark?.id || state.pendingCurrentId || current()?.id || currentId,rate:state.rate,voiceURI:state.voiceURI,kind:state.kind,sort:state.sort,deck:state.deck || 'all'};}
+function progress(){return {version:1,recordedVoiceVersion:VOICE_PREFERENCE_VERSION,stars:[...state.stars],ratings:state.ratings,currentId:searchBookmark?.id || state.pendingCurrentId || current()?.id || currentId,rate:state.rate,voiceURI:state.voiceURI,...(state.level && state.level !== 'all' ? {level:state.level} : {}),kind:state.kind,sort:state.sort,deck:state.deck || 'all'};}
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress()));}catch{if(!storageWarning){toast('Браузер не сохраняет прогресс. Копию можно скачать в настройках.');storageWarning=true;}}}
-function loadProgress(){try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');if(raw){const p=sanitizeProgress(raw,new Set(byId.keys()),{preserveUnknown:true});state.stars=new Set(p.stars);state.ratings=p.ratings;state.rate=p.rate;state.voiceURI=migrateVoicePreference(raw);state.kind=p.kind;state.sort=p.sort;state.deck=p.deck;currentId=p.currentId;state.pendingCurrentId=p.currentId&&!byId.has(p.currentId)?p.currentId:null;}}catch{toast('Сохранённый прогресс недоступен. Словарь можно использовать.');}}
+function loadProgress(){try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');if(raw){const p=sanitizeProgress(raw,new Set(byId.keys()),{preserveUnknown:true});state.stars=new Set(p.stars);state.ratings=p.ratings;state.rate=p.rate;state.voiceURI=migrateVoicePreference(raw);state.level=p.level;state.kind=p.kind;state.sort=p.sort;state.deck=p.deck;currentId=p.currentId;state.pendingCurrentId=p.currentId&&!byId.has(p.currentId)?p.currentId:null;}}catch{toast('Сохранённый прогресс недоступен. Словарь можно использовать.');}}
 function updateCounts(){
   const count=n=>n.toLocaleString('ru-RU');
   $('total-count').textContent=count(state.cards.length);$('all-count').textContent=count(state.cards.length);$('star-count').textContent=count([...state.stars].filter(id=>byId.has(id)).length);
@@ -109,8 +110,8 @@ function renderCard(){
   $('shuffle').disabled=state.filtered.length<2;
   if(!c){
     renderExample();
-    $('empty-title').textContent=state.query?'Ничего не найдено':state.deck==='starred'?'Соберите свою колоду':state.deck==='review'?'Здесь будет повторение':'Нет карточек этого типа';
-    $('empty-text').textContent=state.query?'Попробуйте часть английского слова или русский перевод.':state.deck==='starred'?'Нажимайте звёздочку на карточках, к которым хотите вернуться.':state.deck==='review'?'Откройте перевод и отметьте «Повторить», если значение было трудно вспомнить.':'Измените фильтр, чтобы продолжить.';
+    $('empty-title').textContent=state.level!=='all'?'В этом уровне нет совпадений':state.query?'Ничего не найдено':state.deck==='starred'?'Соберите свою колоду':state.deck==='review'?'Здесь будет повторение':'Нет карточек этого типа';
+    $('empty-text').textContent=state.level!=='all'?'Измените запрос или выберите другой уровень в фильтрах.':state.query?'Попробуйте часть английского слова или русский перевод.':state.deck==='starred'?'Нажимайте звёздочку на карточках, к которым хотите вернуться.':state.deck==='review'?'Откройте перевод и отметьте «Повторить», если значение было трудно вспомнить.':'Измените фильтр, чтобы продолжить.';
     return;
   }
   currentId=c.id;flip(false);
@@ -118,6 +119,7 @@ function renderCard(){
   renderWord($('card-word'),c.word);$('card-word').classList.toggle('long',c.word.length>26);
   $('card-ipa').textContent=c.ipa?`/${c.ipa.replace(/^\/+|\/+$/g,'')}/`:'';$('card-ipa').hidden=!c.ipa;
   $('card-translation').textContent=c.translation;
+  $('card-level').textContent=levelDescription(c.id);
   $('card-date').textContent=formatDate(c.added);$('card-lists').textContent=c.lists || 'Личный словарь';
   $('card-state').textContent=state.ratings[c.id]==='known'?'Отметка: знаю':state.ratings[c.id]==='review'?'К повторению':'';
   $('flashcard').setAttribute('aria-label',`Карточка ${state.index+1}: ${c.word.replace(/[{}]/g,'')}`);
@@ -152,17 +154,30 @@ function applyFilters(preferId=null,bookmark=null){
   state.filtered=selectCards(state.cards,state);
   // Searching is a detour: preserve even a shuffled study order on return.
   // New cards remain available; removed/filtered cards are never resurrected.
-  if(bookmark&&bookmark.kind===state.kind&&bookmark.sort===state.sort&&bookmark.deck===state.deck){
+  if(bookmark&&bookmark.level===state.level&&bookmark.kind===state.kind&&bookmark.sort===state.sort&&bookmark.deck===state.deck){
     const order=new Map(bookmark.order.map((id,index)=>[id,index]));
     state.filtered.sort((a,b)=>(order.get(a.id)??order.size)-(order.get(b.id)??order.size));
   }
   const index=preferId?state.filtered.findIndex(c=>c.id===preferId):-1;
   state.index=index>=0?index:0;renderResults();renderCard();updateCounts();
 }
+function changeLevel(level){
+  const previous=searchBookmark?.id||current()?.id||currentId;
+  state.pendingCurrentId=null;
+  state.level=level;
+  $('level-filter').value=level;
+  if(state.query){
+    const deck=selectCards(state.cards,{...state,query:''});
+    const anchor=deck.find(card=>card.id===previous)||deck[0];
+    searchBookmark={id:anchor?.id,order:deck.map(card=>card.id),level,kind:state.kind,sort:state.sort,deck:state.deck,flipped:false};
+  }
+  applyFilters(previous);
+  save();
+}
 function setSearchQuery(value){
   const query=normalizeText(value)?value.trim():'';
   if(query===state.query)return;
-  if(!state.query&&query)searchBookmark={id:current()?.id||currentId,order:state.filtered.map(card=>card.id),kind:state.kind,sort:state.sort,deck:state.deck,flipped:state.flipped};
+  if(!state.query&&query)searchBookmark={id:current()?.id||currentId,order:state.filtered.map(card=>card.id),level:state.level,kind:state.kind,sort:state.sort,deck:state.deck,flipped:state.flipped};
   const bookmark=query?null:searchBookmark;
   state.query=query;
   if(bookmark)searchBookmark=null;
@@ -392,9 +407,10 @@ function bindEvents(){
   // click before collapsing the list and moving that control on screen.
   document.addEventListener('click',dismissResults);
   document.addEventListener('keyup',e=>{if(e.key==='Tab')dismissResults(e);});
+  $('level-filter').addEventListener('change',event=>changeLevel(event.target.value));
   $('kind-filter').addEventListener('change',()=>{state.pendingCurrentId=null;state.kind=$('kind-filter').value;applyFilters();save();});
   $('sort-order').addEventListener('change',()=>{state.pendingCurrentId=null;state.sort=$('sort-order').value;applyFilters();save();});
-  $('clear-filters').addEventListener('click',()=>{state.pendingCurrentId=null;state.kind='all';state.deck='all';$('search').value='';$('kind-filter').value='all';document.querySelectorAll('[data-deck]').forEach(button=>{const active=button.dataset.deck==='all';button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});if(state.query)setSearchQuery('');else applyFilters(current()?.id||currentId);});
+  $('clear-filters').addEventListener('click',()=>{state.pendingCurrentId=null;state.kind='all';state.level='all';state.deck='all';$('level-filter').value='all';$('search').value='';$('kind-filter').value='all';document.querySelectorAll('[data-deck]').forEach(button=>{const active=button.dataset.deck==='all';button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});if(state.query)setSearchQuery('');else applyFilters(current()?.id||currentId);});
   $('shuffle').addEventListener('click',()=>{state.pendingCurrentId=null;for(let i=state.filtered.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.filtered[i],state.filtered[j]]=[state.filtered[j],state.filtered[i]];}state.index=0;renderResults();renderCard();toast('Карточки перемешаны');});
   $('settings-open').addEventListener('click',()=>{refreshVoices();$('settings-dialog').showModal();});
   $('install-help').addEventListener('click',()=>{$('install-dialog').showModal();});
@@ -405,7 +421,7 @@ function bindEvents(){
   $('speech-rate').addEventListener('input',()=>{state.rate=Number($('speech-rate').value);$('rate-label').textContent=state.rate.toLocaleString('ru-RU')+'×';save();});
   $('export-progress').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...progress(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='englex-pocket-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('settings-status').textContent='Копия содержит ваши отметки и избранное.';});
   $('import-open').addEventListener('click',()=>$('import-progress').click());
-  $('import-progress').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2*1024*1024)throw new Error('Файл слишком большой. Выберите копию прогресса Englex Pocket.');const p=sanitizeProgress(JSON.parse(await file.text()),new Set(byId.keys()),{preserveUnknown:true});p.stars.forEach(id=>state.stars.add(id));Object.assign(state.ratings,p.ratings);save();applyFilters(current()?.id);$('settings-status').textContent='Прогресс добавлен. Остальные ваши отметки сохранены.';}catch(error){$('settings-status').textContent=error.message || 'Не удалось прочитать копию.';}finally{e.target.value='';}});
+  $('import-progress').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2*1024*1024)throw new Error('Файл слишком большой. Выберите копию прогресса Englex Pocket.');const raw=JSON.parse(await file.text());const p=sanitizeProgress(raw,new Set(byId.keys()),{preserveUnknown:true});p.stars.forEach(id=>state.stars.add(id));Object.assign(state.ratings,p.ratings);if(['all','L','M','H','U'].includes(raw.level))changeLevel(p.level);else{save();applyFilters(current()?.id);}$('settings-status').textContent='Прогресс добавлен. Остальные ваши отметки сохранены.';}catch(error){$('settings-status').textContent=error.message || 'Не удалось прочитать копию.';}finally{e.target.value='';}});
   document.addEventListener('keydown',e=>{
     if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest('input,select,textarea'))return;
     if(e.key==='/'){e.preventDefault();search.focus();showSearchResults(true);return;}
@@ -451,8 +467,13 @@ function installCollection(data,initial){
   if(returningId)state.pendingCurrentId=null;
   const added=cards.reduce((n,c)=>n+Number(!byId.has(c.id)),0);
   if(changed){
-    state.cards=cards.map((c,order)=>({...c,order,search:normalizeText(`${c.word} ${c.translation} ${c.lists}`)}));
+    state.cards=cards.map((c,order)=>({...c,order,level:levelFor(c.id),search:normalizeText(`${c.word} ${c.translation} ${c.lists}`)}));
     byId=new Map(state.cards.map(c=>[c.id,c]));metadata=info;
+    const levels=levelCounts(cards);
+    for(const option of $('level-filter').options){
+      option.dataset.name??=option.textContent;
+      option.textContent=option.dataset.name+' · '+levels[option.value].toLocaleString('ru-RU');
+    }
     collectionSignature=signature;
   }
   if(initial)loadProgress();
@@ -461,7 +482,7 @@ function installCollection(data,initial){
   $('collection-note').textContent=`Englex · ${formatDate(metadata.from)}–${formatDate(metadata.through)}`;
   if(initial){
     document.querySelectorAll('[data-deck]').forEach(button=>{const active=button.dataset.deck===state.deck;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
-    $('kind-filter').value=state.kind;$('sort-order').value=state.sort;$('speech-rate').value=state.rate;$('rate-label').textContent=state.rate.toLocaleString('ru-RU')+'×';
+    $('level-filter').value=state.level;$('kind-filter').value=state.kind;$('sort-order').value=state.sort;$('speech-rate').value=state.rate;$('rate-label').textContent=state.rate.toLocaleString('ru-RU')+'×';
     $('load-state').hidden=true;applyFilters(currentId);
   }else if(changed){
     applyFilters(preferredId);
@@ -526,4 +547,22 @@ window.addEventListener('online',refreshWhenActive);
 setInterval(refreshWhenActive,5*60_000);
 setInterval(()=>{if(metadata&&document.visibilityState!=='hidden'&&navigator.onLine!==false)void refreshVoiceManifests();},COLLECTION_REFRESH_DELAY);
 init();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(metadata){lastCollectionAttempt=0;refreshWhenActive();}
+  });
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(registration=>{
+    let lastCheck=Date.now();
+    const checkForUpdate=()=>{
+      if(navigator.onLine===false || document.visibilityState==='hidden' || Date.now()-lastCheck<300000)return;
+      lastCheck=Date.now();
+      void registration.update().catch(()=>{});
+    };
+    setInterval(checkForUpdate,300000);
+    window.addEventListener('online',checkForUpdate);
+    document.addEventListener('visibilitychange',checkForUpdate);
+    if(navigator.serviceWorker.controller)$('offline-note').textContent='Словарь и уровни доступны без сети. Прослушанные записи Ryan сохраняются на устройстве.';
+    return navigator.serviceWorker.ready;
+  }).then(()=>{$('offline-note').textContent='Словарь и уровни доступны без сети. Прослушанные записи Ryan сохраняются на устройстве.';}).catch(()=>{});
+}
 

@@ -1,3 +1,4 @@
+import {createOfflineManifest} from './create-offline-manifest.mjs';
 // Publish active Ryan assets only. Legacy and superseded MP3s remain unchanged in Git.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -68,6 +69,7 @@ export async function preparePages(dist, destination) {
   await mkdir(destination,{recursive:true});
   for(const entry of await readdir(dist)) if(entry!=='audio') await cp(join(dist,entry),join(destination,entry),{recursive:true});
   for(const asset of selected) { await mkdir(dirname(join(destination,asset)),{recursive:true}); await cp(join(dist,asset),join(destination,asset)); }
+  await createOfflineManifest(destination);
   const bytes=await totalBytes(destination);
   assert.ok(bytes<950_000_000,`Active Pages artifact too large: ${bytes} bytes; publication stopped`);
   return {cards:coverage.cards,audioFiles:selected.size,bytes,destination};

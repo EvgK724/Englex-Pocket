@@ -65,7 +65,11 @@ test('Pages stages only active word and example audio; archived MP3 bytes remain
     await writeJson('englex-ryan-index.json',{version:1,provider:'Microsoft Edge',source:'generated',voice:'en-GB-RyanNeural',count:1,cards:[A]});
     await writeJson('englex-examples-ryan-index.json',{version:1,provider:'Microsoft Edge',source:'generated',voice:'en-GB-RyanNeural',recordings:{[A]:{textSha256:examples.examples[A].textSha256,audioSha256:audioSha,path,duration:2}}});
     await write(`audio/englex-ryan/${A}.mp3`,audio);await write(path,audio);await write('audio/archive/old.mp3','untouched archive');await write('index.html','app');await write('preview.html','<audio src="./audio/previews/current.mp3"></audio>');await write('audio/previews/current.mp3',audio);
-    const result=await preparePages(dist,output); assert.equal(result.audioFiles,3);
+    for(const name of ['manifest.webmanifest','cefr.mjs','cefr-data.mjs','cefr-attribution.html'])await write(name,'fixture');
+    const result=await preparePages(dist,output);
+    const worker=await readFile(join(output,'sw.js'),'utf8');
+    assert.ok(worker.includes('cefr-data.mjs') && !worker.includes('/*__POCKET_OFFLINE_RELEASE__*/null'));
+    assert.equal(result.audioFiles,3);
     assert.equal(await readFile(join(dist,'audio/archive/old.mp3'),'utf8'),'untouched archive');
     await assert.rejects(readFile(join(output,'audio/archive/old.mp3')), {code:'ENOENT'});
     assert.deepEqual(await readFile(join(output,path)),audio);

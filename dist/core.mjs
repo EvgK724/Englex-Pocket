@@ -10,6 +10,7 @@ export function selectCards(cards, state) {
   const query = normalizeText(state.query);
   const tokens = query.split(' ').filter(Boolean);
   const result = cards.filter(c =>
+    (!state.level || state.level === 'all' || state.level === (c.level || 'U')) &&
     (state.kind === 'all' || c.kind === state.kind) &&
     (state.deck !== 'starred' || state.stars.has(c.id)) &&
     (state.deck !== 'review' || state.ratings[c.id] === 'review') &&
@@ -54,6 +55,7 @@ export function sanitizeProgress(raw, validIds, {preserveUnknown = false} = {}) 
     currentId: retain(raw.currentId) ? raw.currentId : null,
     voiceURI: typeof raw.voiceURI === 'string' ? raw.voiceURI.slice(0, 300) : 'auto',
     rate: Number.isFinite(raw.rate) ? Math.min(1.15, Math.max(.65, raw.rate)) : .9,
+    level: ['L', 'M', 'H', 'U'].includes(raw.level) ? raw.level : 'all',
     kind: ['all', 'word', 'collocation', 'phrasal'].includes(raw.kind) ? raw.kind : 'all',
     sort: ['newest', 'oldest', 'alphabetical'].includes(raw.sort) ? raw.sort : 'newest',
     deck: ['all', 'starred', 'review'].includes(raw.deck) ? raw.deck : 'all'
