@@ -59998,6 +59998,188 @@
       "en": "The empty warehouse turned into a busy market every Saturday morning.",
       "ru": "Каждую субботу утром пустой склад превращался в оживлённый рынок.",
       "textSha256": "cf054b669a20f51ae5c9f382dac01259fbccf39289380abaa48603f1de1f8901"
+    },
+    "9ccc02abc3e889407a25": {
+      "word": "overload",
+      "translation": "перегрузка, избыток, перегружать",
+      "en": "If we plug in another heater, we might overload the circuit.",
+      "ru": "Если мы включим ещё один обогреватель, то можем перегрузить электросеть.",
+      "textSha256": "815de683cd62a0664fbd2517e5f0c91dfafcb3216e264d348dceae209f6aaecf"
+    },
+    "c3fd99689351ff97d2da": {
+      "word": "come up with",
+      "translation": "придумать, найти, предложить",
+      "en": "When the rain started, we had to come up with a new plan for the picnic.",
+      "ru": "Когда начался дождь, нам пришлось придумать новый план для пикника.",
+      "textSha256": "beba5d97cc0adfcddaecb60834d4ca98048fc3ef97b9f47b4daf789b1ad99607"
+    },
+    "f2fd5703b8db8aae25dd": {
+      "word": "every once in a while",
+      "translation": "время от времени, изредка, иногда (но не регулярно)",
+      "en": "Every once in a while, I take the long way home just to walk by the river.",
+      "ru": "Время от времени я выбираю более длинную дорогу домой, просто чтобы пройтись вдоль реки.",
+      "textSha256": "365f2bc1971b30a5e357a2978cb05fc70b68e6d3cb682a05d84927c510543d9c"
+    },
+    "b35ab91a7b83df3e71b9": {
+      "word": "up-to-date information",
+      "translation": "актуальная информация",
+      "en": "The station website has up-to-date information about train delays.",
+      "ru": "На сайте вокзала есть актуальная информация о задержках поездов.",
+      "textSha256": "fa22d8db68dab767e2a31b08d1948fade4cf4531347ee6e606e3f4849c589f61"
+    },
+    "fbd63849ca33398b44ce": {
+      "word": "skim through",
+      "translation": "бегло просматривать, пробегать глазами, читать «по диагонали».",
+      "en": "I had just enough time to skim through the menu before the waiter came over.",
+      "ru": "Я успел лишь пробежать глазами меню, прежде чем подошёл официант.",
+      "textSha256": "4e2f83696673568e86b261318f6c8eacb07da472518ee1ff17e3351a5fb5171f"
+    },
+    "a68a1988573f5c583ead": {
+      "word": "as soon as",
+      "translation": "как только",
+      "en": "I’ll send you the address as soon as I get off the train.",
+      "ru": "Я пришлю тебе адрес, как только выйду из поезда.",
+      "textSha256": "15433ca3538e4ad03181b55fd5f7ee65d31a6007f477031254391686f4c15091"
+    },
+    "e6c603908d4d78cb6076": {
+      "word": "unless",
+      "translation": "если не, пока не",
+      "en": "Unless you need the car tonight, I’ll lend it to my sister.",
+      "ru": "Если тебе сегодня вечером не нужна машина, я одолжу её сестре.",
+      "textSha256": "3c4957cc3aa6fb0d514ca5fa517440865e40a0acc9f50b17bb66ccf72f9c471f"
+    },
+    "510fedf3b86e5fe97c4e": {
+      "word": "assuming",
+      "translation": "если предположить, допустим",
+      "en": "Assuming the flight is on time, we should be home by dinner.",
+      "ru": "Если самолёт прилетит вовремя, мы должны успеть домой к ужину.",
+      "textSha256": "3a5162f868bad052a1ecfbd7def67dd57cffd77d6a95ba6ec0ea5177f7f64d1c"
+    },
+    "7157c770146479bd4cbc": {
+      "word": "provided that",
+      "translation": "при условии, что; только если",
+      "en": "We can book the hall for free, provided that we clean it afterwards.",
+      "ru": "Мы можем бесплатно забронировать зал при условии, что потом сами в нём уберёмся.",
+      "textSha256": "aa00494869d1e4262cc0448b9d7d6e7861ad8cc530bcfd195404f2ebc328cfb3"
+    },
+    "a63f6190f747af184381": {
+      "word": "as long as",
+      "translation": "при условии, что; только если",
+      "en": "You can borrow my camera as long as you bring it back before Friday.",
+      "ru": "Можешь взять мой фотоаппарат, если вернёшь его до пятницы.",
+      "textSha256": "c336d77969d2b9af5445bd0327e745b11788fcabefa46ef8589eb2c6397ba4a6"
+    },
+    "7d626e82c4f319dab20f": {
+      "word": "run into trouble",
+      "translation": "столкнуться с проблемами.",
+      "en": "If you run into trouble installing the printer, give me a call.",
+      "ru": "Если при установке принтера возникнут проблемы, позвони мне.",
+      "textSha256": "a447aa209299e64b1d5bb7bb8722e7580fc506618caf236795735d43d8909864"
+    },
+    "33685fa00315d887e87f": {
+      "word": "get into trouble",
+      "translation": "попасть в беду",
+      "en": "Hikers can get into trouble if they set off without checking the weather.",
+      "ru": "Если туристы перед походом не посмотрят прогноз погоды, они могут попасть в беду.",
+      "textSha256": "a675ea20b05a6bfd495eda5136e3f9eae52982deac644c512e2dd7760fda7ac4"
+    },
+    "3d751410cca2a8410536": {
+      "word": "extend",
+      "translation": "расширять, продлевать",
+      "en": "We liked the village so much that we decided to extend our stay by two nights.",
+      "ru": "Нам так понравилась деревня, что мы решили остаться ещё на две ночи.",
+      "textSha256": "ee437a6b8aff2cb517667bb1e9ddec3f66c1d0d8d1d8b4b3c75dfee7b330b25b"
+    },
+    "d64b89411ab1b4d3a9bc": {
+      "word": "decline",
+      "translation": "снижаться, сокращаться",
+      "en": "The number of visitors usually starts to decline in September.",
+      "ru": "Число посетителей обычно начинает снижаться в сентябре.",
+      "textSha256": "0aafeefbbaac925a191b09c0ef8d4f7104daca1d2649e2866ddd36ba12e8f099"
+    },
+    "5c96e87835771aabb3b3": {
+      "word": "make a welcome change",
+      "translation": "вносить долгожданное изменение",
+      "en": "A quiet weekend at home would make a welcome change after a month of travelling.",
+      "ru": "После месяца в разъездах было бы приятно для разнообразия провести спокойные выходные дома.",
+      "textSha256": "a2eec0b246b9b63252aaf224a65826d9854b8c762f51f8853ebd30dea27684f0"
+    },
+    "def9ebd4178233d62d14": {
+      "word": "revise",
+      "translation": "пересматривать, корректировать",
+      "en": "We had to revise our budget when we saw the new rent.",
+      "ru": "Нам пришлось пересмотреть бюджет, когда мы узнали новую стоимость аренды.",
+      "textSha256": "e020df05496822488db46a202de14526dd9bae4a3e0f84c831b8cb6ad2dbdd70"
+    },
+    "14547d392d3bea343b4e": {
+      "word": "decrease",
+      "translation": "уменьшаться, убывать",
+      "en": "The noise began to decrease as the train moved further away.",
+      "ru": "По мере того как поезд удалялся, шум начал стихать.",
+      "textSha256": "7f4e5815db59195bbca512439585b883cf0813327bed99fac1ee8f90105a57ca"
+    },
+    "043d99888c6b36fb2dc2": {
+      "word": "construct",
+      "translation": "строить, сооружать",
+      "en": "The town plans to construct a footbridge over the river.",
+      "ru": "Город планирует построить пешеходный мост через реку.",
+      "textSha256": "7f716d65a47dd6503b614f78cc32bc2797187d3e2b80005b02c5b2b3d2847aab"
+    },
+    "8ed82f2ca636020ac0e7": {
+      "word": "modify",
+      "translation": "видоизменять, модифицировать",
+      "en": "We had to modify the shelves to fit them under the stairs.",
+      "ru": "Нам пришлось переделать полки, чтобы они поместились под лестницей.",
+      "textSha256": "2f8c069c4d82a9f873fc5159748849fd9cc64b9158826c7a650ab32cc9abc4ea"
+    },
+    "dc7f840779ce7c52b92c": {
+      "word": "modernise",
+      "translation": "модернизировать",
+      "en": "The owners want to modernise the kitchen without replacing the old wooden doors.",
+      "ru": "Хозяева хотят осовременить кухню, сохранив старые деревянные двери.",
+      "textSha256": "7e6373c26927799bd8aed810dd446d4d3f56f93792a0e0d03d0766e68dde9a6d"
+    },
+    "d9016887c33838976690": {
+      "word": "upgrade",
+      "translation": "усовершенствовать, изменять в соответствии с современными требованиями",
+      "en": "We decided to upgrade the lighting so we could read comfortably in the evening.",
+      "ru": "Мы решили улучшить освещение, чтобы по вечерам можно было с комфортом читать.",
+      "textSha256": "bff4ce215f1908e953d34816ab23b7a04a2620aad03f4ff285eb915d09e98079"
+    },
+    "0185e20ad2cba559bd5a": {
+      "word": "demolish",
+      "translation": "сносить, уничтожать",
+      "en": "The council decided to repair the old market rather than demolish it.",
+      "ru": "Городской совет решил отремонтировать старый рынок, а не сносить его.",
+      "textSha256": "d5cc8b31ff7dedf003bd54f48ae3e08120209c1f04b91233e24d0afd881d984c"
+    },
+    "1c5d0e3bbded09a087d2": {
+      "word": "prove effective",
+      "translation": "оказываться эффективным",
+      "en": "If the new signs prove effective, we’ll put them at every entrance.",
+      "ru": "Если новые указатели окажутся эффективными, мы установим их у каждого входа.",
+      "textSha256": "8419be4ee4388fe1a95fedcfc46cb458b915980e6fb162be0a53d4fa2eb544c1"
+    },
+    "2c96365a165b93b1e913": {
+      "word": "restore",
+      "translation": "реконструировать, восстанавливать",
+      "en": "The neighbours raised enough money to restore the clock in the village square.",
+      "ru": "Жители собрали достаточно денег, чтобы восстановить часы на деревенской площади.",
+      "textSha256": "259f90131ca23de874ca24a7eb92c93aaee1464c58d98a2f996715890558a616"
+    },
+    "a36fd3b6429abfc84376": {
+      "word": "rebuild",
+      "translation": "отстраивать, перестраивать",
+      "en": "It took the family a year to rebuild their house after the flood.",
+      "ru": "После наводнения семье понадобился год, чтобы заново отстроить свой дом.",
+      "textSha256": "5843d1d9dd8e54d1db19ab67360f333fbc5569c964d8304691776221fb3e1df8"
+    },
+    "a15045ffe1a864177a2d": {
+      "word": "ensure",
+      "translation": "гарантировать, обеспечивать",
+      "en": "Please close the gate to ensure that the dog stays in the garden.",
+      "ru": "Пожалуйста, закрой калитку, чтобы собака точно не выбежала из сада.",
+      "textSha256": "b00514e1cb4a2fcd0d0601fb27df52ba44b32311d5a72dbdcc413816d7feb5a3"
     }
   }
 }
