@@ -13,8 +13,8 @@
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css?v=examples-20261025">
-  <link rel="stylesheet" href="./comfort.css?v=reading-5">
-  <script type="module" src="./app.js?v=reading-5"></script>
+  <link rel="stylesheet" href="./comfort.css?v=levels-20261204">
+  <script type="module" src="./app.js?v=levels-20261204"></script>
 </head>
 <body>
   <a class="skip-link" href="#study">К карточке</a>
@@ -41,6 +41,8 @@
           <label><span class="visually-hidden">Тип выражения</span><select id="kind-filter"><option value="all">Все типы</option><option value="word">Слова</option><option value="collocation">Сочетания</option><option value="phrasal">Фразовые глаголы</option></select></label>
           <label><span class="visually-hidden">Порядок карточек</span><select id="sort-order"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="alphabetical">От A до Z</option></select></label>
         </div>
+        <div class="collection-filters level-row"><label for="level-filter"><span>Уровень английского</span><select id="level-filter" aria-describedby="level-help"><option value="all">Все уровни</option><option value="L">Базовый · A1–A2</option><option value="M">Средний · B1–B2</option><option value="H">Продвинутый · C1–C2</option><option value="U">Уровень уточняется</option></select></label></div>
+        <details id="level-help"><summary>Как определён уровень</summary><p>Диапазон — учебная оценка конкретного значения. У карточек с меткой EnglishCue указан уровень из словаря этого издателя. В группе «Уровень уточняется» также появляются новые карточки.</p><p><a href="./cefr-attribution.html">Источники уровней и лицензия</a></p><p id="offline-note">Для первого сохранения словаря на устройстве нужен интернет.</p></details>
         <div class="collection-footer"><span data-icon="layers"></span><span id="collection-note">Ваш словарь Englex</span></div>
       </aside></div>
       <section id="study" class="study" aria-label="Карточки для повторения">
@@ -74,7 +76,7 @@
                     <p id="example-note" class="example-note" hidden></p>
                     <p id="example-status" class="example-status" role="status" aria-live="polite"></p>
                   </section>
-                  <div class="entry-meta" role="group" aria-label="Сведения о текущей карточке"><span id="card-kind"></span><span id="card-date"></span><span id="card-lists"></span><span id="card-state"></span></div>
+                  <div class="entry-meta" role="group" aria-label="Сведения о текущей карточке"><span id="card-kind"></span><span id="card-level"></span><span id="card-date"></span><span id="card-lists"></span><span id="card-state"></span></div>
                 </div>
               </div>
             </div>

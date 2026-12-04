@@ -200,3 +200,11 @@ select, .secondary-button { color: var(--ink); background: var(--soft); border-c
   .app-shell { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
   .rating-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
 }
+
+.collection-filters.level-row { display: block; margin-top: .6rem; }
+.level-row label { display: grid; gap: .3rem; }
+.level-row label > span, #level-help { color: var(--muted); font-size: .85rem; }
+#level-filter { width: 100%; }
+#level-help { margin: .5rem 0 .8rem; line-height: 1.45; }
+#level-help summary { cursor: pointer; }
+#level-help a { color: var(--blue); }
