@@ -41,3 +41,21 @@ test('all preserves order; level intersects search and bookmarks; old backups ge
   assert.equal(migrated.level,'all');assert.equal(migrated.currentId,card.id);assert.deepEqual(migrated.stars,[card.id]);
   assert.equal(sanitizeProgress({...raw,level:'H'},ids).level,'H');
 });
+
+test('turn down keeps its two actual senses and old bookmarks separate',()=>{
+  const quieter='3989161e0689003b46d3';
+  const decline='9098ea19be3de0c714fb';
+  assert.deepEqual([quieter,decline].map(id=>cards.find(card=>card.id===id)?.word),['turn down','turn down']);
+  assert.deepEqual([quieter,decline].map(levelFor),['L','M']);
+  const old=sanitizeProgress({version:1,stars:[quieter],ratings:{[decline]:'review'},currentId:decline},ids);
+  assert.deepEqual(old.stars,[quieter]);
+  assert.deepEqual(Object.entries(old.ratings),[[decline,'review']]);
+  assert.equal(old.currentId,decline);
+});
+
+test('reviewed senses keep publisher labels, estimates and unresolved pairs distinct',()=>{
+  assert.equal(levelDescription('8ac8434bea92c6cdb2c1'),'B1 · EnglishCue');
+  assert.equal(levelDescription('0a640dd4cd2f755656a9'),'B1 · EnglishCue');
+  assert.equal(levelDescription('931a48b6072eb872a0f6'),'B1–B2 · оценка');
+  assert.equal(levelFor('d46a223b5db0d04e4e55'),'U');
+});
