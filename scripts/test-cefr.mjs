@@ -57,5 +57,6 @@ test('reviewed senses keep publisher labels, estimates and unresolved pairs dist
   assert.equal(levelDescription('8ac8434bea92c6cdb2c1'),'B1 · EnglishCue');
   assert.equal(levelDescription('0a640dd4cd2f755656a9'),'B1 · EnglishCue');
   assert.equal(levelDescription('931a48b6072eb872a0f6'),'B1–B2 · оценка');
-  assert.equal(levelFor('d46a223b5db0d04e4e55'),'U');
+  assert.equal(levelDescription('d46a223b5db0d04e4e55'),'B1–B2 · оценка');
+  assert.equal(levelDescription('ffffffffffffffffffff'),'Уровень уточняется');
 });

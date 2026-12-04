@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {editorialCorrections} from './editorial-corrections.mjs';
 
-// Canonical JSON of the original cards, in their original order. Adding cards
-// is allowed; editing/removing/reordering these cards would lose saved progress.
+// Canonical JSON from the original CSV, including every field, ID and position.
 export const ORIGINAL_COUNT = 8132;
 export const ORIGINAL_CARDS_SHA256 = '9ccee37e30ac6715fcb86d52b7289415096b438ab22250c6766f79ae4914a230';
 export const KINDS = new Set(['word', 'collocation', 'phrasal']);
@@ -10,6 +10,18 @@ export const CARD_FIELDS = ['word', 'translation', 'ipa', 'kind', 'added', 'list
 export const digest = value => createHash('sha256').update(value).digest('hex');
 export const normalized = value => value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
 export const meaningKey = card => JSON.stringify([normalized(card.word), normalized(card.translation)]);
+
+// Upstream exports can continue to spell a reviewed meaning as it appeared in the CSV.
+export function importMeaningKeys(card) {
+  const edit = editorialCorrections.get(card.id);
+  return edit ? [...new Set([meaningKey(edit.before), meaningKey(edit.after)])] : [meaningKey(card)];
+}
+
+function originalSourceCard(card) {
+  const edit = editorialCorrections.get(card.id);
+  if (!edit || !Object.entries(edit.after).every(([field, value]) => card[field] === value)) return card;
+  return {...card, ...edit.before};
+}
 
 export function validateCard(card, label = 'Card', requireId = true) {
   assert.ok(card && typeof card === 'object' && !Array.isArray(card), `${label}: expected an object`);
@@ -44,18 +56,18 @@ export function validateDictionary(dictionary) {
   assert.ok(dictionary && typeof dictionary === 'object', 'Expected a dictionary object');
   assert.ok(Array.isArray(dictionary.cards), 'Dictionary cards must be an array');
   assert.ok(dictionary.cards.length >= ORIGINAL_COUNT, 'Original cards were removed');
-  assert.equal(digest(JSON.stringify(dictionary.cards.slice(0, ORIGINAL_COUNT))), ORIGINAL_CARDS_SHA256, 'Original dictionary cards or IDs changed');
+  assert.equal(digest(JSON.stringify(dictionary.cards.slice(0, ORIGINAL_COUNT).map(originalSourceCard))), ORIGINAL_CARDS_SHA256, 'Original dictionary cards or IDs changed');
   const ids = new Set();
   const meanings = new Set();
   for (const [i, card] of dictionary.cards.entries()) {
     validateCard(card, `Card ${i + 1}`);
     assert.ok(!ids.has(card.id), `Duplicate card ID: ${card.id}`);
     ids.add(card.id);
-    const key = meaningKey(card);
+    const keys = importMeaningKeys(card);
     // The source CSV already had one duplicate pair. Preserve it as-is, but
     // don't introduce new pairs with the same normalized word and meaning.
-    if (i >= ORIGINAL_COUNT) assert.ok(!meanings.has(key), `Duplicate imported meaning: ${card.word}`);
-    meanings.add(key);
+    if (i >= ORIGINAL_COUNT) assert.ok(keys.every(key => !meanings.has(key)), `Duplicate imported meaning: ${card.word}`);
+    for (const key of keys) meanings.add(key);
   }
   assert.ok(dictionary.metadata && typeof dictionary.metadata === 'object', 'Missing dictionary metadata');
   const summary = summarizeCards(dictionary.cards);

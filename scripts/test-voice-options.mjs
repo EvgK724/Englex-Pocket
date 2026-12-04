@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import {test} from 'node:test';
 import {RecordedSpeech} from '../dist/recorded-speech.mjs';
@@ -7,11 +8,106 @@ import {sanitizeProgress} from '../dist/core.mjs';
 import {
   VOICE_OPTIONS,VOICE_PREFERENCE_VERSION,ENGLEX_AI_VOICE_URI,CHONISHVILI_A_VOICE_URI,SOFT_VOICE_URI,
   migrateVoicePreference,validateEnglexAIManifest,validateEnglexRyanManifest,validateChonishviliAManifest,validateChonishviliCleanManifest,validateSoftVoiceManifest,ENGLEX_RYAN_VOICE,ENGLEX_RYAN_MANIFEST,
-  CHONISHVILI_CLEAN_MANIFEST,voiceCardIds,recordingForVoice
+  CHONISHVILI_CLEAN_MANIFEST,WORD_AUDIO_CORRECTIONS,validateWordAudioCorrections,voiceCardIds,recordingForVoice
 } from '../dist/voice-options.mjs';
 
 const a='aaaaaaaaaaaaaaaaaaaa',b='bbbbbbbbbbbbbbbbbbbb',c='cccccccccccccccccccc';
 const validIds=new Set([a,b]);
+
+test('the atomic update supplies corrected speech on the first offline tap after reopening',async()=>{
+  const scope='https://pocket.test/app/', path=`audio/englex-corrections-ryan/${b}-${'f'.repeat(20)}-ryan-v1.mp3`;
+  const bytes=Buffer.from('corrected audio');
+  const integrity='sha256-'+createHash('sha256').update(bytes).digest('base64');
+  const release={id:'correction',assets:[[path,integrity]],retiredWordIds:[b]};
+  const snapshot='englex-pocket:'+scope+':shell:'+release.id;
+  const saved=new Map(), listeners=new Map();
+  const cacheStorage={
+    has:async()=>false,
+    open:async name=>{
+      assert.equal(name,snapshot);
+      return {addAll:async requests=>{
+        assert.deepEqual(Array.from(requests,request=>[request.url,request.integrity]),[[scope+path,integrity]]);
+        saved.set(scope+path,new Response(bytes,{headers:{'Content-Type':'audio/mpeg'}}));
+      }};
+    },
+    match:async (url,{cacheName})=>{
+      assert.equal(cacheName,snapshot);return saved.get(url)?.clone();
+    }
+  };
+  const source=await readFile(new URL('../dist/sw.js',import.meta.url),'utf8');
+  function reopen(){
+    runInNewContext(source.replace('/*__POCKET_OFFLINE_RELEASE__*/null',JSON.stringify(release)),{
+      self:{registration:{scope},addEventListener:(type,handler)=>listeners.set(type,handler),skipWaiting:async()=>{}},
+      URL,Request,Response,caches:cacheStorage,fetch:async()=>{throw new Error('Offline');}
+    });
+  }
+  reopen();
+  let installed;
+  listeners.get('install')({waitUntil:task=>{installed=task;}});
+  await installed;
+  reopen();
+  let playback;
+  listeners.get('fetch')({request:new Request(scope+path,{headers:{Range:'bytes=0-1'}}),respondWith:task=>{playback=task;}});
+  const firstTap=await playback;
+  assert.equal(firstTap.status,206);
+  assert.equal(firstTap.headers.get('Content-Range'),`bytes 0-1/${bytes.length}`);
+  assert.equal(await firstTap.text(),'co');
+});
+
+test('new workers retire ambiguous audio URLs and keep immutable recordings offline across updates',async()=>{
+  const scope='https://pocket.test/app/',legacy=`${scope}audio/englex-ryan/${b}.mp3`;
+  const revised=`audio/englex-corrections-ryan/${b}-${'f'.repeat(20)}-ryan-v1.mp3`;
+  const unaffected=`${scope}audio/englex-ryan/${a}.mp3`;
+  const saved=new Map([[legacy,new Response('stale')],[unaffected,new Response('known')]]);
+  const cache={match:async key=>saved.get(key)?.clone(),put:async(key,response)=>saved.set(key,response)};
+  const listeners=new Map(),requests=[];
+  const source=await readFile(new URL('../dist/sw.js',import.meta.url),'utf8');
+  function startWorker(id){
+    const release={id,assets:[],retiredWordIds:[b]};
+    runInNewContext(source.replace('/*__POCKET_OFFLINE_RELEASE__*/null',JSON.stringify(release)),{
+      self:{registration:{scope},addEventListener:(type,handler)=>listeners.set(type,handler)},
+      URL,Request,Response,caches:{open:async()=>cache},
+      fetch:async request=>{
+        requests.push(request.url);
+        if(requests.length>1)throw new Error('Offline');
+        return new Response('fresh',{headers:{'Content-Type':'audio/mpeg'}});
+      }
+    });
+  }
+  function request(path,range){
+    let result;
+    listeners.get('fetch')({request:new Request(path,{headers:{Range:range}}),respondWith:value=>{result=value;}});
+    return result;
+  }
+  startWorker('first-correction');
+  for(const oldPath of [legacy,legacy+'?v=ryan-v1',legacy.replace('/englex-ryan/','/englex-ai/')]){
+    const retired=await request(oldPath,'bytes=0-1');
+    assert.equal(retired.status,410);
+    assert.equal(await retired.text(),'');
+  }
+  assert.deepEqual(requests,[]);
+  const probe=await request(scope+revised,'bytes=0-1');
+  assert.equal(probe.status,206);
+  assert.equal(probe.headers.get('Content-Range'),'bytes 0-1/5');
+  assert.equal(await probe.text(),'fr');
+  startWorker('following-update');
+  const offline=await request(scope+revised,'bytes=2-');
+  assert.equal(await offline.text(),'esh');
+  assert.equal((await request(legacy,'bytes=0-1')).status,410);
+  assert.equal(await (await request(unaffected,'bytes=0-1')).text(),'kn');
+  assert.deepEqual(requests,[scope+revised]);
+  assert.equal(await saved.get(legacy).text(),'stale','an upgrade keeps the prior cache intact');
+});
+
+test('an edited English form uses only its current immutable Ryan path',()=>{
+  const revisions=validateWordAudioCorrections({[b]:{word:'house martin',textSha256:'f'.repeat(64)}});
+  const options={cardId:b,word:'house martin',voiceURI:ENGLEX_AI_VOICE_URI,...data,englexRyanIds:new Set([b]),wordAudioCorrections:revisions};
+  const recording=recordingForVoice(options);
+  assert.equal(recording.path,`audio/englex-corrections-ryan/${b}-${'f'.repeat(20)}-ryan-v1.mp3`);
+  assert.equal(recordingForVoice({...options,word:'old wording'}),null);
+  assert.equal(recordingForVoice({...options,wordAudioCorrections:null}),null);
+  assert.equal(recordingForVoice({...options,failedRecordings:new Set([recording.key])}),null);
+});
 const data={softIds:new Set([a,b]),chonishviliAIds:new Set([a]),englexRecordings:new Map([[b,`audio/englex-ai/${b}.mp3`]])};
 
 test('Ryan is the only preference for fresh installs and all previous voice versions without changing progress',()=>{
@@ -347,7 +443,13 @@ test('original and generated manifests grow independently and stale replies cann
   let original={version:1,source:'englex-ai',recordings:{[a]:`audio/englex-ai/${a}.mp3`,[c]:`audio/englex-ai/${c}.mp3`}};
   let generated={version:1,provider:'Microsoft Edge',source:'generated',voice:ENGLEX_RYAN_VOICE,count:2,cards:[a,b]};
   const context={audioIds:new Set(),chonishviliAIds:new Set(),chonishviliCleanIds:new Set(),englexRecordings:new Map([[a,`audio/englex-ai/${a}.mp3`]]),englexRyanIds:new Set([b]),voiceLoadStatus:new Map([[ENGLEX_AI_VOICE_URI,'ready']]),byId:new Map([[a,{}],[b,{}],[c,{}]]),SOFT_VOICE_URI,SOFT_VOICE_MANIFEST:'audio-index.json',CHONISHVILI_A_VOICE_URI,CHONISHVILI_A_MANIFEST:'a-index.json',CHONISHVILI_CLEAN_MANIFEST,validateChonishviliCleanManifest,ENGLEX_AI_VOICE_URI,ENGLEX_AI_MANIFEST:'englex-index.json',ENGLEX_RYAN_MANIFEST,validateEnglexRyanManifest,validateSoftVoiceManifest,validateChonishviliAManifest,validateEnglexAIManifest,voiceCardIds,assetUrl:path=>path,AbortController,setTimeout,clearTimeout,refreshVoices(){},updateAudioButtons(){},fetch:async path=>{requested.push(path.split('?')[0]);return {ok:true,json:async()=>path.startsWith('englex-index')?original:path.startsWith(ENGLEX_RYAN_MANIFEST)?generated:null};}};
-  context.voiceData=()=>({softIds:context.audioIds,chonishviliAIds:context.chonishviliAIds,chonishviliCleanIds:context.chonishviliCleanIds,englexRecordings:context.englexRecordings,englexRyanIds:context.englexRyanIds});
+  Object.assign(context,{WORD_AUDIO_CORRECTIONS,validateWordAudioCorrections,state:{wordAudioCorrections:null}});
+  const fetchAudioIndex=context.fetch;
+  context.fetch=async path=>{
+    if(!path.startsWith(WORD_AUDIO_CORRECTIONS))return fetchAudioIndex(path);
+    requested.push(path.split('?')[0]);return {ok:true,json:async()=>({})};
+  };
+  context.voiceData=()=>({englexRecordings:context.englexRecordings,englexRyanIds:context.englexRyanIds,wordAudioCorrections:context.state.wordAudioCorrections});
   runInNewContext(app.slice(app.indexOf('let voiceManifestRequest=null;'),app.indexOf('function refreshCollection(')),context);
   await runInNewContext('refreshVoiceManifests()',context);
   assert.deepEqual([...context.englexRecordings.keys()],[a,c]);
@@ -357,7 +459,7 @@ test('original and generated manifests grow independently and stale replies cann
   await runInNewContext('refreshVoiceManifests()',context);
   assert.deepEqual([...context.englexRecordings.keys()],[a,c]);assert.deepEqual([...context.englexRyanIds],[a,b]);
   assert.equal(context.voiceLoadStatus.get(ENGLEX_AI_VOICE_URI),'ready');
-  assert.deepEqual([...new Set(requested)].sort(),['englex-index.json',ENGLEX_RYAN_MANIFEST].sort(),'only Ryan sources are fetched');
+  assert.deepEqual([...new Set(requested)].sort(),['englex-index.json',ENGLEX_RYAN_MANIFEST,WORD_AUDIO_CORRECTIONS].sort(),'only Ryan routing data is fetched');
 });
 
 

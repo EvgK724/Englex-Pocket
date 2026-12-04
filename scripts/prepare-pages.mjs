@@ -6,7 +6,7 @@ import {cp, mkdir, readFile, readdir, rm, stat} from 'node:fs/promises';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validateExamples} from './import-examples.mjs';
-import {validateEnglexAIManifest, validateEnglexRyanManifest} from '../dist/voice-options.mjs';
+import {CORRECTED_RYAN_MANIFEST, WORD_AUDIO_CORRECTIONS, validateEnglexAIManifest, validateEnglexRyanManifest, validateWordAudioCorrections} from '../dist/voice-options.mjs';
 const digest = data => createHash('sha256').update(data).digest('hex');
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export async function activeAssets(root, {requireReady=true}={}) {
@@ -16,6 +16,32 @@ export async function activeAssets(root, {requireReady=true}={}) {
   const generated=validateEnglexRyanManifest(await json('englex-ryan-index.json'),validIds);
   assert.notEqual(originals,null,'Invalid original Englex audio index');
   assert.notEqual(generated,null,'Invalid generated Ryan audio index');
+  const targets=validateWordAudioCorrections(await json(WORD_AUDIO_CORRECTIONS));
+  assert.ok(targets,'Invalid corrected word audio targets');
+  const byId=new Map(dictionary.cards.map(card=>[card.id,card]));
+  for(const [id,target] of targets){
+    assert.equal(byId.get(id)?.word,target.word,`Incorrect text for corrected recording: ${id}`);
+    assert.equal(digest(target.word),target.textSha256,`Incorrect target text hash: ${id}`);
+  }
+  let corrected={};
+  try{
+    const manifest=await json(CORRECTED_RYAN_MANIFEST);
+    assert.ok(manifest?.version===1 && manifest.voice==='en-GB-RyanNeural' && manifest.source==='generated' &&
+      manifest.provider==='Microsoft Edge' && manifest.recordings && typeof manifest.recordings==='object' &&
+      !Array.isArray(manifest.recordings),'Invalid corrected Ryan index');
+    corrected=manifest.recordings;
+  }catch(error){if(error.code!=='ENOENT')throw error;}
+  const revisedPaths=new Map();
+  for(const [id,record] of Object.entries(corrected)){
+    const target=targets.get(id);
+    assert.ok(target && record && typeof record==='object',`Unknown corrected Ryan recording: ${id}`);
+    if(record.textSha256!==target.textSha256)continue; // Older spoken text cannot satisfy the new revision.
+    assert.equal(record.path,target.path,`Invalid corrected audio path: ${id}`);
+    assert.ok(Number.isFinite(record.duration) && record.duration>=.1 && record.duration<=180,`Invalid corrected duration: ${id}`);
+    const bytes=await readFile(join(root,target.path));
+    assert.ok(bytes.length>100 && digest(bytes)===record.audioSha256,`Corrected Ryan MP3 integrity check failed: ${id}`);
+    revisedPaths.set(id,target.path);
+  }
   const examples=validateExamples(await json('examples.json'),dictionary.cards).examples;
   assert.equal(Object.keys(examples).length,dictionary.cards.length,'Every card needs an authored B1-B2 example before publication');
   const index=await json('englex-examples-ryan-index.json');
@@ -32,7 +58,8 @@ export async function activeAssets(root, {requireReady=true}={}) {
     assert.equal(digest(bytes),record.audioSha256,`Example audio hash mismatch: ${id}`);
   }
   for(const card of dictionary.cards) {
-    const word=originals.get(card.id)||(generated.has(card.id)?`audio/englex-ryan/${card.id}.mp3`:null);
+    const word=targets.has(card.id)?revisedPaths.get(card.id):
+      originals.get(card.id)||(generated.has(card.id)?`audio/englex-ryan/${card.id}.mp3`:null);
     if(word) { const info=await stat(join(root,word)); assert.ok(info.isFile()&&info.size>100,`Missing active Ryan recording: ${card.id}`); assets.add(word); }
     else missingWords.push(card.id);
     const record=index.recordings[card.id];

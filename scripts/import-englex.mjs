@@ -3,7 +3,7 @@ import {open, readFile, rename, unlink} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {randomUUID} from 'node:crypto';
-import {CARD_FIELDS, digest, meaningKey, normalized, summarizeCards, validateCard, validateDictionary} from './dictionary-integrity.mjs';
+import {CARD_FIELDS, digest, importMeaningKeys, meaningKey, normalized, summarizeCards, validateCard, validateDictionary} from './dictionary-integrity.mjs';
 
 export const defaultDictionaryPath = fileURLToPath(new URL('../dist/dictionary.json', import.meta.url));
 
@@ -27,9 +27,10 @@ export function mergeEnglex(dictionary, input, {importedAt = new Date().toISOStr
   const byWord = new Map();
   const ids = new Set();
   const indexCard = card => {
-    const key = meaningKey(card);
     const word = normalized(card.word);
-    if (!byMeaning.has(key)) byMeaning.set(key, card);
+    for (const key of importMeaningKeys(card)) {
+      if (!byMeaning.has(key)) byMeaning.set(key, card);
+    }
     if (!byWord.has(word)) byWord.set(word, []);
     byWord.get(word).push(card);
     ids.add(card.id);

@@ -5,6 +5,7 @@ const prefix = 'englex-pocket:' + scope + ':shell:';
 const snapshot = prefix + (release?.id || 'unbuilt');
 const recordings = 'englex-pocket:' + scope + ':ryan';
 const assets = new Set((release?.assets || []).map(([path]) => new URL(path, scope).href));
+const retiredWordIds = new Set(release?.retiredWordIds || []);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -36,6 +37,10 @@ self.addEventListener('activate', event => {
 
 const inFlight = new Map();
 async function completeRecording(url) {
+  if (assets.has(url)) {
+    const installed = await caches.match(url,{cacheName:snapshot}).catch(() => null);
+    if (installed) return installed;
+  }
   const cache = await caches.open(recordings).catch(() => null);
   const stored = await cache?.match(url);
   if (stored) return stored;
@@ -78,7 +83,13 @@ self.addEventListener('fetch', event => {
   url.search = ''; url.hash = '';
   if (!url.href.startsWith(scope)) return;
   const path = url.href.slice(scope.length);
-  if (/^audio\/(?:englex-(?:ai|ryan)\/[0-9a-f]{20}|englex-examples-ryan\/[0-9a-f]{20}-[0-9a-f]{20}-ryan-v1)\.mp3$/.test(path)) {
+  if (/^audio\/(?:englex-(?:ai|ryan)\/[0-9a-f]{20}|englex-(?:examples|corrections)-ryan\/[0-9a-f]{20}-[0-9a-f]{20}-ryan-v1)\.mp3$/.test(path)) {
+    // A still-open older page may show either wording for the same stable card ID.
+    const legacyId = /^audio\/englex-(?:ai|ryan)\/([0-9a-f]{20})\.mp3$/.exec(path)?.[1];
+    if (retiredWordIds.has(legacyId)) {
+      event.respondWith(new Response(null,{status:410,headers:{'Cache-Control':'no-store'}}));
+      return;
+    }
     event.respondWith(audioResponse(url.href, request.headers.get('Range')).catch(() => fetch(request)));
     return;
   }

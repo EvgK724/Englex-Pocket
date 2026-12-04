@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import {mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {editorialCorrections} from './editorial-corrections.mjs';
 import {importEnglexFile, mergeEnglex} from './import-englex.mjs';
 import {ORIGINAL_COUNT, ORIGINAL_CARDS_SHA256, digest, summarizeCards, validateAudioIndex, validateDictionary} from './dictionary-integrity.mjs';
 
@@ -26,7 +27,39 @@ const withoutId = ({id, ...card}) => card;
 
 test('current dictionary protects all original cards and has accurate growing metadata', () => {
   validateDictionary(repositoryDictionary);
-  assert.equal(digest(JSON.stringify(repositoryDictionary.cards.slice(0, ORIGINAL_COUNT))), ORIGINAL_CARDS_SHA256);
+  const sourcePrefix = originalCards.map(card => ({...card, ...editorialCorrections.get(card.id)?.before}));
+  assert.equal(digest(JSON.stringify(sourcePrefix)), ORIGINAL_CARDS_SHA256);
+});
+
+test('reviewed display and original export pairs both reimport as the same existing ID', () => {
+  const byId = new Map(repositoryDictionary.cards.map(card => [card.id, card]));
+  const input = [], expectedIds = [];
+  for (const [id, {before, after}] of editorialCorrections) {
+    const stored = byId.get(id);
+    assert.ok(stored, id);
+    for (const [field, value] of Object.entries(after)) assert.equal(stored[field], value, id);
+    for (const pair of [before, after]) {
+      input.push(withoutId({...stored, ...pair, lists: 'editorial alias identity check'}));
+      expectedIds.push(id);
+    }
+  }
+  const result = mergeEnglex(repositoryDictionary, input, {importedAt});
+  assert.equal(result.changed, false);
+  assert.equal(result.report.skipped, input.length);
+  assert.deepEqual(result.report.conflicts.map(conflict => conflict.existingId), expectedIds);
+  assert.strictEqual(result.dictionary, repositoryDictionary);
+});
+
+test('reviewed cards retain protection for other fields and their original meaning cannot be appended twice', () => {
+  const [id, {before}] = editorialCorrections.entries().next().value;
+  const edited = structuredClone(repositoryDictionary);
+  edited.cards.find(card => card.id === id).lists += ' unapproved change';
+  assert.throws(() => validateDictionary(edited), /Original dictionary cards or IDs changed/);
+  const duplicated = structuredClone(repositoryDictionary);
+  const card = duplicated.cards.find(item => item.id === id);
+  duplicated.cards.push({...card, ...before, id: '00000000000000000000'});
+  Object.assign(duplicated.metadata, summarizeCards(duplicated.cards));
+  assert.throws(() => validateDictionary(duplicated), /Duplicate imported meaning/);
 });
 
 test('appending preserves every existing card and progress ID; retry is a no-op', () => {

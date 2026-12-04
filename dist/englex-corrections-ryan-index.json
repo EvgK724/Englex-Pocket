@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "provider": "Microsoft Edge",
+  "source": "generated",
+  "voice": "en-GB-RyanNeural",
+  "recordings": {
+    "bfbbea51188b2fa7c961": {
+      "path": "audio/englex-corrections-ryan/bfbbea51188b2fa7c961-53ee75e69af146ce372a-ryan-v1.mp3",
+      "textSha256": "53ee75e69af146ce372a1323a7853e923e3e2f765ea75b569d1baa3a4a0fa631",
+      "audioSha256": "1880b4bcb98e8993938fe5e0559b1d490defdcd48ceb04e76fa1a22354d660d2",
+      "duration": 1.872
+    },
+    "ae90182f2b39f898ef81": {
+      "path": "audio/englex-corrections-ryan/ae90182f2b39f898ef81-4d52220a7c183142b167-ryan-v1.mp3",
+      "textSha256": "4d52220a7c183142b1676209ccb64fdfafb415ec2b38bea225e2fdfdd9d973a7",
+      "audioSha256": "d02bd7551fb2d56be342a4d4cc714983ebd3cb9f3b3d4c752e7caca82883b7d4",
+      "duration": 2.04
+    },
+    "7c5389b276d96fd69e4e": {
+      "textSha256": "0c24734d7bf5954f08e5bfe4820b0b2f63da8d658df37c9d50080485e034b721",
+      "path": "audio/englex-corrections-ryan/7c5389b276d96fd69e4e-0c24734d7bf5954f08e5-ryan-v1.mp3",
+      "duration": 1.872,
+      "audioSha256": "9989ac1921eed912edb5613b1a5e796770a0bd776266f7dc0fdbe7c304910907"
+    }
+  }
+}

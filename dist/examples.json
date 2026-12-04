@@ -6458,11 +6458,10 @@
     },
     "d46a223b5db0d04e4e55": {
       "word": "awkward",
-      "translation": "комплект одежды",
+      "translation": "неловкий, вызывающий смущение",
       "en": "There was an awkward silence after he asked about her salary.",
       "ru": "После его вопроса о её зарплате повисло неловкое молчание.",
-      "textSha256": "4aa35f0aa6aed667a592cb79088c01195ccc80e7ccc9827cb18fb85abf052a20",
-      "note": "В этом примере awkward означает «неловкий»; перевод исходной карточки стоит проверить."
+      "textSha256": "4aa35f0aa6aed667a592cb79088c01195ccc80e7ccc9827cb18fb85abf052a20"
     },
     "afe484134da23058db71": {
       "word": "indeed",
@@ -8435,12 +8434,11 @@
       "textSha256": "e29dc57b3eaa33866cb2a1db5a4078d0789eddf3582d0907ab47a51334e28b1b"
     },
     "7c5389b276d96fd69e4e": {
-      "word": "in core",
-      "translation": "в компании, совместно",
+      "word": "together",
+      "translation": "сообща, общими усилиями",
       "en": "We worked together on the project and shared our ideas.",
       "ru": "Мы совместно работали над проектом и делились идеями.",
-      "textSha256": "c60cde1338ae5b9670a1b92268a09c49d4023f8456344170726d1f5049a218f8",
-      "note": "Сочетание in core не означает «в компании, совместно». Здесь использовано together; исходную английскую запись стоит проверить."
+      "textSha256": "c60cde1338ae5b9670a1b92268a09c49d4023f8456344170726d1f5049a218f8"
     },
     "12d1ded637cfccf18ca8": {
       "word": "core",
@@ -12442,11 +12440,10 @@
     },
     "3f6d7771dca16b5dafb2": {
       "word": "get it made",
-      "translation": "добиться успеха",
+      "translation": "заказать изготовление чего-либо",
       "en": "She decided to get it made by a local carpenter.",
       "ru": "Она решила заказать его изготовление у местного плотника.",
-      "textSha256": "ed3217ce85d613044b36bf3058823c20019e83c789e0f623b75d73cf0aa9075e",
-      "note": "Get it made обычно значит «заказать его изготовление». Для «устроиться, добиться успеха» употребляют have it made; исходную карточку стоит уточнить."
+      "textSha256": "ed3217ce85d613044b36bf3058823c20019e83c789e0f623b75d73cf0aa9075e"
     },
     "75e95013abe957eba627": {
       "word": "got it",
@@ -13685,11 +13682,10 @@
     },
     "36c7ce2f7e01ea34eb68": {
       "word": "minimum wage",
-      "translation": "прожиточный минимум",
+      "translation": "минимальная заработная плата",
       "en": "The report compares the minimum wage across several countries.",
       "ru": "В отчёте сравнивается минимальная заработная плата в нескольких странах.",
-      "textSha256": "75283041b79a8054a8e634027a30f3a3b9e0fafabda413ada9c09475affad043",
-      "note": "Minimum wage — минимальная заработная плата, а не прожиточный минимум."
+      "textSha256": "75283041b79a8054a8e634027a30f3a3b9e0fafabda413ada9c09475affad043"
     },
     "e3d866e364de90499919": {
       "word": "fixed hours",
@@ -18288,11 +18284,10 @@
     },
     "33b06305cbb17d104aaf": {
       "word": "be bound to",
-      "translation": "быть склонным к чему-либо",
+      "translation": "наверняка сделать что-либо",
       "en": "You're bound to recognise someone at such a large gathering.",
-      "ru": "На таком большом собрании ты наверняка встретишь кого-то знакомого.",
-      "textSha256": "e312a4cadc359779a9563062e533c45ea26a888268dd5e02a7777acae93095be",
-      "note": "Be bound to обычно означает «наверняка, обязательно», а не «быть склонным»."
+      "ru": "На таком многолюдном собрании ты наверняка узнаешь кого-нибудь из присутствующих.",
+      "textSha256": "e312a4cadc359779a9563062e533c45ea26a888268dd5e02a7777acae93095be"
     },
     "41ad1175aa5c1e7fd934": {
       "word": "hand out",
@@ -31374,11 +31369,10 @@
     },
     "d11b24a1e9a9be69ade1": {
       "word": "housing unit",
-      "translation": "подъезд",
+      "translation": "отдельное жилое помещение (квартира или дом)",
       "en": "Each housing unit has its own entrance and small kitchen.",
-      "ru": "У каждой жилой единицы есть собственный вход и небольшая кухня.",
-      "textSha256": "751bd8ca21d82d36298320cb42e361a9e0f3d78e83fa4852ad278c5a93b1d56a",
-      "note": "Housing unit — отдельная жилая единица, например квартира или дом, а не подъезд."
+      "ru": "У каждого жилого помещения свой вход и небольшая кухня.",
+      "textSha256": "751bd8ca21d82d36298320cb42e361a9e0f3d78e83fa4852ad278c5a93b1d56a"
     },
     "12c590515a6fb92e3179": {
       "word": "roommate",
@@ -49019,11 +49013,10 @@
     },
     "073d3508d28e2c98da75": {
       "word": "hear about",
-      "translation": "слышать не впервые, вдаваться в подробности",
+      "translation": "услышать, узнать о чём-либо",
       "en": "I heard about the exhibition from a friend at work.",
       "ru": "Я услышал о выставке от друга с работы.",
-      "textSha256": "deae9f62033495826b9ea3f7ad86fff63f93c40a73adce412265440171caafa0",
-      "note": "Hear about означает «услышать, узнать о чём-либо» и не обязательно подразумевает, что вы слышите об этом не впервые."
+      "textSha256": "deae9f62033495826b9ea3f7ad86fff63f93c40a73adce412265440171caafa0"
     },
     "7d84d1cb88668b192736": {
       "word": "thinl about",
@@ -51177,11 +51170,10 @@
     },
     "0287c1a3ef5edcd56b43": {
       "word": "say nothing",
-      "translation": "попрощаться",
+      "translation": "ничего не говорить, промолчать",
       "en": "She decided to say nothing until she knew the facts.",
       "ru": "Она решила ничего не говорить, пока не узнает факты.",
-      "textSha256": "0b4273aff427a76a223cbbe6fa9a5c8087a5cb3f18b3d861ac367d99a51d5a0f",
-      "note": "Say nothing — «ничего не говорить». Для «попрощаться» нужно say goodbye; исходный перевод стоит исправить."
+      "textSha256": "0b4273aff427a76a223cbbe6fa9a5c8087a5cb3f18b3d861ac367d99a51d5a0f"
     },
     "9af04bab938a9aed6a07": {
       "word": "say goodbye",
@@ -54098,12 +54090,11 @@
       "textSha256": "2e60ea36e489d49a3da6a5d84bdeb5510ffc6b9d0ddeb7ead9a5eca24c5328b0"
     },
     "bfbbea51188b2fa7c961": {
-      "word": "Martin",
-      "translation": "стриж",
+      "word": "house martin",
+      "translation": "городская ласточка",
       "en": "A house martin flew low above the garden.",
       "ru": "Городская ласточка пролетела низко над садом.",
-      "textSha256": "24e43295d93e440531bd997b0b46410a825e7721bdfcee0936f84649dbedbd10",
-      "note": "Martin — ласточка, например house martin; «стриж» по-английски swift. Название птицы пишется со строчной буквы."
+      "textSha256": "24e43295d93e440531bd997b0b46410a825e7721bdfcee0936f84649dbedbd10"
     },
     "0d9ab148036c17bbb085": {
       "word": "swift",
@@ -54493,11 +54484,10 @@
     },
     "38ceff2bf992080eecd4": {
       "word": "rear",
-      "translation": "редкий, редчайший, единичный",
+      "translation": "задняя часть (например, автомобиля)",
       "en": "Please put the larger suitcases in the rear of the car.",
       "ru": "Пожалуйста, положите большие чемоданы в заднюю часть автомобиля.",
-      "textSha256": "83a2a07cb428123143e713cc150f463b939444592fb72c240c86820eb924f173",
-      "note": "Rear означает «задняя часть» или «задний». Перевод «редкий» относится к слову rare; исходную карточку стоит проверить."
+      "textSha256": "83a2a07cb428123143e713cc150f463b939444592fb72c240c86820eb924f173"
     },
     "7173233471c9fd5cb20c": {
       "word": "tiredness",
@@ -54963,12 +54953,11 @@
       "textSha256": "f142e1e9b46661e7b826eff6787de0ad5737b8e11c46fb07767861b56a176027"
     },
     "ae90182f2b39f898ef81": {
-      "word": "hung upon the cliffs",
-      "translation": "взбираться на скалы",
+      "word": "hung over the cliffs",
+      "translation": "висел над скалами (о тумане)",
       "en": "Thick mist hung over the cliffs, hiding the path from view.",
-      "ru": "Над скалами навис густой туман, скрывая тропу из виду.",
-      "textSha256": "94df2085ce8d56e6c905a7719dd6d6fcdb182087f8c1505b8ad9cc907e4a44ce",
-      "note": "Hung означает «висел/нависал», а не «взбирался». В примере о тумане использовано естественное hung over the cliffs."
+      "ru": "Над скалами висел густой туман, скрывая тропу из виду.",
+      "textSha256": "94df2085ce8d56e6c905a7719dd6d6fcdb182087f8c1505b8ad9cc907e4a44ce"
     },
     "9d2dec970401f82ff8a6": {
       "word": "hung round",
