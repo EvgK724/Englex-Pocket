@@ -51471,6 +51471,306 @@
       "audioSha256": "96dd7db0d4a2b7bdd2abdf15f38ee59ffa68805169871d22dd6cc3d137bec41c",
       "path": "audio/englex-examples-ryan/a15045ffe1a864177a2d-b00514e1cb4a2fcd0d06-ryan-v1.mp3",
       "duration": 3.96
+    },
+    "bee9354ffcc85f7b3192": {
+      "textSha256": "6cf3bd659a3e3bedbee2d4d1901d27b72d305db892b485a0d640f76dadfe3e6e",
+      "audioSha256": "c079dbe33ea4acc52bcaf8d201640cdfb87da9971fe69dff0a0febb991d32d35",
+      "path": "audio/englex-examples-ryan/bee9354ffcc85f7b3192-6cf3bd659a3e3bedbee2-ryan-v1.mp3",
+      "duration": 6.168
+    },
+    "cbcda60cf3b8a8152890": {
+      "textSha256": "6ec4e69d03ee4456255b209fd3fe38841bab0f9501f713ef39a171ec03eaffb7",
+      "audioSha256": "514add12ac14229ade96bb8f16a9e656965af4aad3b6cc7cf48d4fc6e92b2fc6",
+      "path": "audio/englex-examples-ryan/cbcda60cf3b8a8152890-6ec4e69d03ee4456255b-ryan-v1.mp3",
+      "duration": 3.888
+    },
+    "031b60a9ebab9e4edf47": {
+      "textSha256": "12b31d63e3464adeb66cae975e5996647fe9d3b809631b43934b1eaf639b2359",
+      "audioSha256": "dd7acb980b607536f8b0f5149ef0c5cd3643adc053530817f840d5b8569da495",
+      "path": "audio/englex-examples-ryan/031b60a9ebab9e4edf47-12b31d63e3464adeb66c-ryan-v1.mp3",
+      "duration": 6.672
+    },
+    "3e0fbd3d6b38c67ee11c": {
+      "textSha256": "28f55f9a2ece6a8b8c8d9fa6b09033ad7ab3034350596db9337b2e609598730a",
+      "audioSha256": "693d5d41bc74d1134dfcee04c12f892a906b95bd1e7ba25ccf990ae5dfeccbdd",
+      "path": "audio/englex-examples-ryan/3e0fbd3d6b38c67ee11c-28f55f9a2ece6a8b8c8d-ryan-v1.mp3",
+      "duration": 4.704
+    },
+    "3a8a9078e88b07f7548c": {
+      "textSha256": "e161aa6d0ed12db25e89bbb62c0f150d877a4efbc5de42b75e5cfe6faf02b39e",
+      "audioSha256": "a0216222b72fd35b5d90d5959bfdb414c07061e3018077dc584076c6fb9095b7",
+      "path": "audio/englex-examples-ryan/3a8a9078e88b07f7548c-e161aa6d0ed12db25e89-ryan-v1.mp3",
+      "duration": 4.632
+    },
+    "5d274c75f2012d75bc25": {
+      "textSha256": "30b17021a609e3acb28450150116f2f78098e750d8a583ef6acf287577cf9dc6",
+      "audioSha256": "1b23fa3a37eb3782e9a4cd8b34343b0c1e160e1802fdb9c38dbd199281e77553",
+      "path": "audio/englex-examples-ryan/5d274c75f2012d75bc25-30b17021a609e3acb284-ryan-v1.mp3",
+      "duration": 4.56
+    },
+    "42cae3666e97567d8b90": {
+      "textSha256": "e3ddd5904fa3d249c82167ee99b1da1908d0879438a8354e5acc8bee613a34b8",
+      "audioSha256": "22b07febebd6548891f54be29013870157a0365083aa3b05760880b89d490ab1",
+      "path": "audio/englex-examples-ryan/42cae3666e97567d8b90-e3ddd5904fa3d249c821-ryan-v1.mp3",
+      "duration": 4.368
+    },
+    "1ae379409037c03499b7": {
+      "textSha256": "fd92e4582432bf8606f299052be7a7726383f64eda8eb6c84783c05e9972f631",
+      "audioSha256": "ef2120e16e2ad9ad5d1d9e11a4c700ac57ac6bb603af16a0d0f9dd2b20ccfa49",
+      "path": "audio/englex-examples-ryan/1ae379409037c03499b7-fd92e4582432bf8606f2-ryan-v1.mp3",
+      "duration": 3.912
+    },
+    "9b3503667835b849eb56": {
+      "textSha256": "4245429d966a1d25259b411618190afa25be52b2a5a57723f828482d101942d8",
+      "audioSha256": "6717e6440130beb69babc65aba9bc67f621c32c36d54d6c397e7200aa8930da1",
+      "path": "audio/englex-examples-ryan/9b3503667835b849eb56-4245429d966a1d25259b-ryan-v1.mp3",
+      "duration": 5.04
+    },
+    "752e67375ce2430f3b9e": {
+      "textSha256": "2de881ddc3e03e59c52da0399d5695bbadabc506f6a8b984e6de4c31d654f2b3",
+      "audioSha256": "ad0da6b6f6cda3cbcf738511f488c50ef2f9509bcf53ebac481615b1f06d7b59",
+      "path": "audio/englex-examples-ryan/752e67375ce2430f3b9e-2de881ddc3e03e59c52d-ryan-v1.mp3",
+      "duration": 3.648
+    },
+    "478be5458b0fd4d80468": {
+      "textSha256": "fe3590749791b05f65806fabacc7256ac5313c915017ffd8fc78008c00ddb579",
+      "audioSha256": "df9ad6c623591e988f2c0e0c74e8bf750688ce432ff98974e1bb0f9d714fc52c",
+      "path": "audio/englex-examples-ryan/478be5458b0fd4d80468-fe3590749791b05f6580-ryan-v1.mp3",
+      "duration": 6.672
+    },
+    "ae98cab8e5fe24274e45": {
+      "textSha256": "848eb7fae69c26ef0fe30bd8a3be8aa1ea430a985f7ea518929b452dbfddb398",
+      "audioSha256": "89ace9fdf8fbae782e08be64680c533adfd3f5169c1a06a1a161459557a5956e",
+      "path": "audio/englex-examples-ryan/ae98cab8e5fe24274e45-848eb7fae69c26ef0fe3-ryan-v1.mp3",
+      "duration": 4.44
+    },
+    "f90684a2200e7d4fda4e": {
+      "textSha256": "00dcf96d4a52fe666a754dfeec434e3541d9c4c849a047f21fb93534b2ada3db",
+      "audioSha256": "cd321e0df60844a35d788cfcd33440e8bb0e42adc03d9c8f3df86cf63eb9ca49",
+      "path": "audio/englex-examples-ryan/f90684a2200e7d4fda4e-00dcf96d4a52fe666a75-ryan-v1.mp3",
+      "duration": 4.008
+    },
+    "892e569924a343f94048": {
+      "textSha256": "37f09221bce4a581d939ec68db873505a5b700c49458cea16811b17991d7c7a0",
+      "audioSha256": "4b6dae8eba5b67e10da6a4e747d415bb387600c124c3efd6ce68cca4691152e7",
+      "path": "audio/englex-examples-ryan/892e569924a343f94048-37f09221bce4a581d939-ryan-v1.mp3",
+      "duration": 4.392
+    },
+    "15bb49e35b30ac84d645": {
+      "textSha256": "85c08d865236010921587c08c5b0dc36abe885a0bdadef8425936d9efae1a528",
+      "audioSha256": "4e7ab8895d222e69de0ff88a8f5e9a53b238e3b84c3860d02b62e676fe632486",
+      "path": "audio/englex-examples-ryan/15bb49e35b30ac84d645-85c08d86523601092158-ryan-v1.mp3",
+      "duration": 4.512
+    },
+    "0177c3f14bbe34553c93": {
+      "textSha256": "6b75ad3b1373225d62c19388ba51506eb861499f23e3657622dd33c0fd3dcc4d",
+      "audioSha256": "3ff63e9818304085a4cd687de811c19a3943f108ce9db0bad79ab74664a86575",
+      "path": "audio/englex-examples-ryan/0177c3f14bbe34553c93-6b75ad3b1373225d62c1-ryan-v1.mp3",
+      "duration": 5.232
+    },
+    "3eae9a4fe9c254570877": {
+      "textSha256": "dcbaaebbf9a6abd8f4de4c9aaa1743ea7089fdb7b3020999513d63a47d2c4525",
+      "audioSha256": "d58ada6b86ff1ec1ffc7222c626b7b63eab090c6d7284c86c1010c7c73334182",
+      "path": "audio/englex-examples-ryan/3eae9a4fe9c254570877-dcbaaebbf9a6abd8f4de-ryan-v1.mp3",
+      "duration": 3.912
+    },
+    "baddf6cca40e6f13b36d": {
+      "textSha256": "eea54551413586c73e704bd023f3ba5d0768a5fee9c2540a3428ca34a02e5a03",
+      "audioSha256": "c24183dd3b5c5cb2f05c0f3a485e1b30e4ef8f9d5b105039a7fd4a8b6c2150d1",
+      "path": "audio/englex-examples-ryan/baddf6cca40e6f13b36d-eea54551413586c73e70-ryan-v1.mp3",
+      "duration": 4.104
+    },
+    "be6975d33674057b1fad": {
+      "textSha256": "8ec321fe82295fc367d0c82ca529ba81b0ab58c4715c01b4226ff303119a8e4c",
+      "audioSha256": "034959ee7da1e0f5dd4ec1c2a38be547284acb3ac00eed5110fc880e1d8bb01c",
+      "path": "audio/englex-examples-ryan/be6975d33674057b1fad-8ec321fe82295fc367d0-ryan-v1.mp3",
+      "duration": 5.784
+    },
+    "2189eaaffd5c87c4c272": {
+      "textSha256": "0e2a94f84f7f57378b11eb18df612f2e781a68bc013f19095492418ee669623f",
+      "audioSha256": "2f6873455625b00c84cad112f0e4313af649d1a713a447caea126dc9bb868a09",
+      "path": "audio/englex-examples-ryan/2189eaaffd5c87c4c272-0e2a94f84f7f57378b11-ryan-v1.mp3",
+      "duration": 4.824
+    },
+    "d1f8eecf427569d8dcd9": {
+      "textSha256": "453fb9c903d7ee261f88fb32e041dbdfb0c78de191bce2a2a98f148bb4f997b4",
+      "audioSha256": "7ad69334f443593a47bc76dd8a6bf91134241696784b61b6ff2a815dabb05897",
+      "path": "audio/englex-examples-ryan/d1f8eecf427569d8dcd9-453fb9c903d7ee261f88-ryan-v1.mp3",
+      "duration": 3.528
+    },
+    "033037ec046676888191": {
+      "textSha256": "d0348dc3b5fef6c14e98979cfe1b54c4803dd3ab69947d15fc6aa77f55c1c0b8",
+      "audioSha256": "6cea9e294b97e48de08d53bd5f5e14939608a4bcaedb9ee714d4a04236976c41",
+      "path": "audio/englex-examples-ryan/033037ec046676888191-d0348dc3b5fef6c14e98-ryan-v1.mp3",
+      "duration": 4.824
+    },
+    "f8c130ac0b0b136a71eb": {
+      "textSha256": "8384840304aa88122d8c9ad8908c0a9f285aaf1e387c8f0efdbce1da775fc831",
+      "audioSha256": "e94933b16b22be4214fd6a45109e1f92e7beba3e9d5db7bc15aef8bc4e26215b",
+      "path": "audio/englex-examples-ryan/f8c130ac0b0b136a71eb-8384840304aa88122d8c-ryan-v1.mp3",
+      "duration": 5.544
+    },
+    "52542e3c98a37e70f268": {
+      "textSha256": "481b9de797cdb1135ec850a9e1700aa17bee428f962b4c2d1473fb2df66dd6fa",
+      "audioSha256": "534502c8f20cce20bc80708978f2fa736b76da5ba13f5c8afe86e7110ebe7d1f",
+      "path": "audio/englex-examples-ryan/52542e3c98a37e70f268-481b9de797cdb1135ec8-ryan-v1.mp3",
+      "duration": 3.792
+    },
+    "975f54900e83898ea551": {
+      "textSha256": "cdc5e343612c0b48d1d6617c0f7464b981a212077f78c8475497298d211dbda9",
+      "audioSha256": "ec0f38ad61a531f33e218504c1786466e83193a8077070df635772925c4e0482",
+      "path": "audio/englex-examples-ryan/975f54900e83898ea551-cdc5e343612c0b48d1d6-ryan-v1.mp3",
+      "duration": 5.568
+    },
+    "83ada87ebfdfa7afa684": {
+      "textSha256": "4dc900b92bdb2b1531a9729cb79880cb86e74a0480c98b3cb8ca1c77046ca117",
+      "audioSha256": "dc03b937388300aa3a6d5587f9b82d7cbaee1ee179bd1915851584af5d0a5f14",
+      "path": "audio/englex-examples-ryan/83ada87ebfdfa7afa684-4dc900b92bdb2b1531a9-ryan-v1.mp3",
+      "duration": 3.6
+    },
+    "01c5b0f225672a703507": {
+      "textSha256": "bba78b68e7e1ac3ea6a6356de70d699b113192cbf9ba29b226b6c7975a42d23b",
+      "audioSha256": "f370911ba07e4ea3c867d0d942b90db822ea523dd4f451512c60643456aaa11d",
+      "path": "audio/englex-examples-ryan/01c5b0f225672a703507-bba78b68e7e1ac3ea6a6-ryan-v1.mp3",
+      "duration": 4.728
+    },
+    "2cc8c7fbab46544e8014": {
+      "textSha256": "621d6bcec12e23cbf6ea8aa1e185a0c2296036e1d476757161e229909a861093",
+      "audioSha256": "4d83e6031fd5ed50debd55e58ce94cfe715b7549116fcb927050f5bbed80e567",
+      "path": "audio/englex-examples-ryan/2cc8c7fbab46544e8014-621d6bcec12e23cbf6ea-ryan-v1.mp3",
+      "duration": 4.152
+    },
+    "0ecccdb6927320fe60a2": {
+      "textSha256": "c482143fb17e45d4c8510f9705eeb8bc8cb2d1d0fec83dbd2c18387629c1082d",
+      "audioSha256": "2e68918ae699eab03eaf30d3435dfa9ecff746b2450acf4c610f64fa6a87b2e5",
+      "path": "audio/englex-examples-ryan/0ecccdb6927320fe60a2-c482143fb17e45d4c851-ryan-v1.mp3",
+      "duration": 4.584
+    },
+    "53297c34f390e24ad2be": {
+      "textSha256": "600d14a5c705e416ce917f76b94dae2d27d3971f628ea7f039f3bacb9c904218",
+      "audioSha256": "a5cef70c986bf475dab28ee0168cf499f881d129e403e9d2abf427f88ace6f24",
+      "path": "audio/englex-examples-ryan/53297c34f390e24ad2be-600d14a5c705e416ce91-ryan-v1.mp3",
+      "duration": 3.264
+    },
+    "9597d4eb3d57ca5ac742": {
+      "textSha256": "fc32b2ac589ea7f78ed52cbfbe49ab2fb8e902ee2e4eadfb7aea2d3d95762cce",
+      "audioSha256": "2deddb004a00903547c45608f28d35b51e6d89fc6ea2170af546f1983122ca4e",
+      "path": "audio/englex-examples-ryan/9597d4eb3d57ca5ac742-fc32b2ac589ea7f78ed5-ryan-v1.mp3",
+      "duration": 4.704
+    },
+    "e4454e8a96beaa1ae7d2": {
+      "textSha256": "622c68436f9905dc906a5e1f9b726ca9c52c2c5128672cdf4027c98545ec24d8",
+      "audioSha256": "11e79bb127b56943cf876142b27ac9b317940ecdb654d64e8414e5a5da2e3ffc",
+      "path": "audio/englex-examples-ryan/e4454e8a96beaa1ae7d2-622c68436f9905dc906a-ryan-v1.mp3",
+      "duration": 3.672
+    },
+    "9c24fe1ebdb69bb4c61c": {
+      "textSha256": "70fce877fb77901caaa3aae9145879ce78c8104e5e9e722ae5d256dbbeba8936",
+      "audioSha256": "ec76489bcb089a886e09710983d5279abc80b858c7440cd23154cc77421d0304",
+      "path": "audio/englex-examples-ryan/9c24fe1ebdb69bb4c61c-70fce877fb77901caaa3-ryan-v1.mp3",
+      "duration": 4.56
+    },
+    "d72b1fcae59bd217c2da": {
+      "textSha256": "68528952cf60ff9568d200c965b629b1ddaf02e4ce85be0f5287f837132810f4",
+      "audioSha256": "27e6d0c58a43026b4d42723fd83e161504874f48273c23cee14cea1bf8f51a35",
+      "path": "audio/englex-examples-ryan/d72b1fcae59bd217c2da-68528952cf60ff9568d2-ryan-v1.mp3",
+      "duration": 4.728
+    },
+    "7fe4127ae8620d956772": {
+      "textSha256": "880402f69d99707b256891ae9f0840d3dbfd92ce1d92a799b0a2e10944184271",
+      "audioSha256": "fb78df73b60088b76d79f98839b6ce0ca1b0e7c77ea71d89b3408d3b21738119",
+      "path": "audio/englex-examples-ryan/7fe4127ae8620d956772-880402f69d99707b2568-ryan-v1.mp3",
+      "duration": 4.512
+    },
+    "44f545f20c97036c5567": {
+      "textSha256": "0ef6012cf34c91843aa5a47497ec00f92c1547481bcf11d9961cddbab03a1df6",
+      "audioSha256": "26b20d819db82f0665f6c300ec9d93f0aa55c03a8f5c7a43852042ee9e8f2617",
+      "path": "audio/englex-examples-ryan/44f545f20c97036c5567-0ef6012cf34c91843aa5-ryan-v1.mp3",
+      "duration": 4.08
+    },
+    "7471cd20499001aee176": {
+      "textSha256": "bc3c1926c584cc1a3cf0503904f5d62c9defb934c429586428289ca61e1abda9",
+      "audioSha256": "c099a6be999e3b374ff6b07f0e8ffc70a49a179c5ba48863b7d67cb394f2f9d9",
+      "path": "audio/englex-examples-ryan/7471cd20499001aee176-bc3c1926c584cc1a3cf0-ryan-v1.mp3",
+      "duration": 6.24
+    },
+    "9bf3f4dcb9fd20dd1031": {
+      "textSha256": "59e0013f71c3a15dc69f396f464551f31d0abacf250fd27dc09cb9df94d2d5ad",
+      "audioSha256": "20e8af363db4dd6a015a6b31aafa3eedc73dd13a769c634d23e63d0a8c371f2b",
+      "path": "audio/englex-examples-ryan/9bf3f4dcb9fd20dd1031-59e0013f71c3a15dc69f-ryan-v1.mp3",
+      "duration": 4.248
+    },
+    "a5cbf460bd771c5e923c": {
+      "textSha256": "ba9cc98498d112c4169727a27554c9d8c12a7a876c4682e0c6cf9eecf2389d4d",
+      "audioSha256": "8188d121f500fbce56f80680fdd38d787bcbf5be5026718456327debea6b78d9",
+      "path": "audio/englex-examples-ryan/a5cbf460bd771c5e923c-ba9cc98498d112c41697-ryan-v1.mp3",
+      "duration": 4.248
+    },
+    "7e23426a606032a4a493": {
+      "textSha256": "f5c5b53552833d7c4988c06a0131c012fdf441b8be3ca37c6ac1bd1a3a22c906",
+      "audioSha256": "48f80a95c558f60bfd7f472136f6a704cdfd7e93b49becd7b51ba8ac0e20380b",
+      "path": "audio/englex-examples-ryan/7e23426a606032a4a493-f5c5b53552833d7c4988-ryan-v1.mp3",
+      "duration": 4.128
+    },
+    "fdf56ab04e0b8e3e6dc7": {
+      "textSha256": "ab4e3fb176dd8613e5ed12708752f4d9a96d1b3edd4539dbb0a3394cb3264b83",
+      "audioSha256": "c4ca102012334a2066e99de257edb42b23ad01b6e578cf6b4e8765c4e504cac4",
+      "path": "audio/englex-examples-ryan/fdf56ab04e0b8e3e6dc7-ab4e3fb176dd8613e5ed-ryan-v1.mp3",
+      "duration": 3.792
+    },
+    "6cc174c869a938bdf66f": {
+      "textSha256": "32b5ec6a797055c4cc020262772d9f5543d1c51eeec02ca9dca947668108c196",
+      "audioSha256": "c43b9430bd5dd5f1c5c5deb346d22093581bf9a6d0a2b54fd233e7017de7455f",
+      "path": "audio/englex-examples-ryan/6cc174c869a938bdf66f-32b5ec6a797055c4cc02-ryan-v1.mp3",
+      "duration": 4.92
+    },
+    "adbe743426849adbbe9a": {
+      "textSha256": "0ba47eb63df1f290dfe4b3f4de2d8d2d2282d8e605a24f833364aaa7a22c8cea",
+      "audioSha256": "63d8dfe73851fa96bb05b5fca5d53f4546ac993fa930e8294a5ddf20f7658222",
+      "path": "audio/englex-examples-ryan/adbe743426849adbbe9a-0ba47eb63df1f290dfe4-ryan-v1.mp3",
+      "duration": 4.464
+    },
+    "90255055609fbf7c7925": {
+      "textSha256": "1563ca13fbe7338a4e0e829ec9afa852349b1a79523cabd87268e871c60a46a0",
+      "audioSha256": "950ee5c3480bdd38df52284b636551478a7a129ed442fcb0c020225354824a80",
+      "path": "audio/englex-examples-ryan/90255055609fbf7c7925-1563ca13fbe7338a4e0e-ryan-v1.mp3",
+      "duration": 3.528
+    },
+    "a561d6fd44f0ac7ba93f": {
+      "textSha256": "b3f50bb19980cff9b7f1a227d8ed313914b17d1b0937bef8e0e8694832014319",
+      "audioSha256": "440ef63fb51f1561407442c8bbadfa272ffdfe7ff5899e425dee9bb0cffbca2e",
+      "path": "audio/englex-examples-ryan/a561d6fd44f0ac7ba93f-b3f50bb19980cff9b7f1-ryan-v1.mp3",
+      "duration": 3.768
+    },
+    "634b0410c265c2aa87f4": {
+      "textSha256": "bf178e70ba4c235d63f9bfeb8ea477e5a1bda219b8220c92e5246275d41aa15c",
+      "audioSha256": "1afa9145ccad2104339f2dbef556a17faec8704e3d3c93b182463614f131c466",
+      "path": "audio/englex-examples-ryan/634b0410c265c2aa87f4-bf178e70ba4c235d63f9-ryan-v1.mp3",
+      "duration": 4.056
+    },
+    "3031f01eb98fbdf70516": {
+      "textSha256": "446729f33bba3502f202481812dd4ab017a18db4761877593debb2f53fa8770a",
+      "audioSha256": "7a07bf5dbf3bfb834cd4c8428db43d0c56a728db0a5eb619bb6fac8f9cbf5bc0",
+      "path": "audio/englex-examples-ryan/3031f01eb98fbdf70516-446729f33bba3502f202-ryan-v1.mp3",
+      "duration": 3.624
+    },
+    "6804b744515a2802bd63": {
+      "textSha256": "480c72f331d9618c657007f1c859852f6574a585792cb659d61e0986165e1597",
+      "audioSha256": "dd629ae65bbc293dfdcd559bba3a9e2679e3b39c14bab26a940e53b0dff9655a",
+      "path": "audio/englex-examples-ryan/6804b744515a2802bd63-480c72f331d9618c6570-ryan-v1.mp3",
+      "duration": 2.928
+    },
+    "fd8978fb7eabb0444d1f": {
+      "textSha256": "44020f0af1be9e675811898a69d8d557217a0409b9c1b68d10b4b4022d5f6982",
+      "audioSha256": "bc6f597859ad4b6d5f93d3fbeba0f58addfa86eecedf64ac5f07e0490cc28833",
+      "path": "audio/englex-examples-ryan/fd8978fb7eabb0444d1f-44020f0af1be9e675811-ryan-v1.mp3",
+      "duration": 3.624
+    },
+    "0914ddd2384e8b3bde91": {
+      "textSha256": "0227f745331d6324facc2a2b60fbf0525e4fed92593cb8a730b81b0d79510118",
+      "audioSha256": "df9ff02c43ecda0dcc73cd2b786c151d6072797962cece907f104a356e78db8a",
+      "path": "audio/englex-examples-ryan/0914ddd2384e8b3bde91-0227f745331d6324facc-ryan-v1.mp3",
+      "duration": 3.192
     }
   }
 }
