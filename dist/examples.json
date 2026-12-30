@@ -60169,6 +60169,434 @@
       "en": "Please close the gate to ensure that the dog stays in the garden.",
       "ru": "Пожалуйста, закрой калитку, чтобы собака точно не выбежала из сада.",
       "textSha256": "b00514e1cb4a2fcd0d0601fb27df52ba44b32311d5a72dbdcc413816d7feb5a3"
+    },
+    "bee9354ffcc85f7b3192": {
+      "word": "I’m meant to meet Jane for dinner, but I'm working late.",
+      "translation": "Я должен был встретиться с Джейн за ужином, но задерживаюсь на работе.",
+      "en": "I’m meant to meet Jane for dinner at seven, but I’m working late, so I’ll ask her to meet at eight instead.",
+      "ru": "Я должен встретиться с Джейн за ужином в семь, но задерживаюсь на работе, поэтому предложу ей встретиться в восемь.",
+      "textSha256": "6cf3bd659a3e3bedbee2d4d1901d27b72d305db892b485a0d640f76dadfe3e6e"
+    },
+    "cbcda60cf3b8a8152890": {
+      "word": "Would you be able to meet on Friday?",
+      "translation": "Ты можешь встретиться в пятницу?",
+      "en": "Would you be able to meet on Friday to go over the new budget?",
+      "ru": "Сможешь встретиться в пятницу, чтобы обсудить новый бюджет?",
+      "textSha256": "6ec4e69d03ee4456255b209fd3fe38841bab0f9501f713ef39a171ec03eaffb7"
+    },
+    "031b60a9ebab9e4edf47": {
+      "word": "We had thought we’d go to the cinema on Saturday, but now we decided to stay at home.",
+      "translation": "Мы думали пойти в субботу в кино, но теперь решили остаться дома.",
+      "en": "We’d thought we’d go to the cinema on Saturday, but now we’ve decided to stay at home and watch a film with the kids.",
+      "ru": "Мы думали пойти в субботу в кино, но теперь решили остаться дома и посмотреть фильм с детьми.",
+      "textSha256": "12b31d63e3464adeb66cae975e5996647fe9d3b809631b43934b1eaf639b2359",
+      "note": "Когда решение только что принято и меняет планы на сейчас, в британском английском естественно сказать «now we’ve decided»."
+    },
+    "3e0fbd3d6b38c67ee11c": {
+      "word": "Our arrangements have changed.",
+      "translation": "Наши договоренности изменились.",
+      "en": "Our arrangements have changed, so there’s no need to pick us up at the station.",
+      "ru": "Наши планы изменились, так что встречать нас на вокзале не нужно.",
+      "textSha256": "28f55f9a2ece6a8b8c8d9fa6b09033ad7ab3034350596db9337b2e609598730a"
+    },
+    "3a8a9078e88b07f7548c": {
+      "word": "I’m not available then.",
+      "translation": "Я занят в это время.",
+      "en": "I’m afraid I’m not available then, but I could see you just after lunch.",
+      "ru": "Боюсь, в это время я занят, но могу встретиться с вами сразу после обеда.",
+      "textSha256": "e161aa6d0ed12db25e89bbb62c0f150d877a4efbc5de42b75e5cfe6faf02b39e"
+    },
+    "5d274c75f2012d75bc25": {
+      "word": "How about getting together after work?",
+      "translation": "Как насчет того, чтобы встретиться после работы?",
+      "en": "How about getting together after work for a quick bite before the concert?",
+      "ru": "Как насчёт того, чтобы встретиться после работы и перекусить перед концертом?",
+      "textSha256": "30b17021a609e3acb28450150116f2f78098e750d8a583ef6acf287577cf9dc6"
+    },
+    "42cae3666e97567d8b90": {
+      "word": "There’s been a change of plan.",
+      "translation": "Планы изменились.",
+      "en": "There’s been a change of plan: we’re taking the train instead of driving.",
+      "ru": "Планы изменились: вместо того чтобы ехать на машине, мы поедем на поезде.",
+      "textSha256": "e3ddd5904fa3d249c82167ee99b1da1908d0879438a8354e5acc8bee613a34b8"
+    },
+    "1ae379409037c03499b7": {
+      "word": "I’m available then.",
+      "translation": "Я свободен в это время.",
+      "en": "If Tuesday morning still suits you, I’m available then.",
+      "ru": "Если вам по-прежнему удобно во вторник утром, я в это время свободен.",
+      "textSha256": "fd92e4582432bf8606f299052be7a7726383f64eda8eb6c84783c05e9972f631"
+    },
+    "9b3503667835b849eb56": {
+      "word": "I’ll confirm it with you.",
+      "translation": "Я согласую с тобой это.",
+      "en": "Once I’ve checked the date with the others, I’ll confirm it with you before booking the room.",
+      "ru": "Когда я уточню дату у остальных, я согласую её с тобой, прежде чем бронировать зал.",
+      "textSha256": "4245429d966a1d25259b411618190afa25be52b2a5a57723f828482d101942d8"
+    },
+    "752e67375ce2430f3b9e": {
+      "word": "That’s fine with me.",
+      "translation": "Меня это вполне устраивает.",
+      "en": "If you’d rather sit outside, that’s fine with me.",
+      "ru": "Если ты предпочитаешь сесть на улице, меня это вполне устраивает.",
+      "textSha256": "2de881ddc3e03e59c52da0399d5695bbadabc506f6a8b984e6de4c31d654f2b3"
+    },
+    "478be5458b0fd4d80468": {
+      "word": "I’m supposed to be playing tennis with my sister, but we can change it to another day.",
+      "translation": "Предполагалось, что я буду играть в теннис со своей сестрой, но мы можем перенести это на другой день.",
+      "en": "I’m supposed to be playing tennis with my sister on Friday, but we can change it to another day if you need my help.",
+      "ru": "В пятницу я должен играть в теннис с сестрой, но мы можем перенести игру на другой день, если тебе нужна моя помощь.",
+      "textSha256": "fe3590749791b05f65806fabacc7256ac5313c915017ffd8fc78008c00ddb579"
+    },
+    "ae98cab8e5fe24274e45": {
+      "word": "I’ve got something else on.",
+      "translation": "У меня другие планы.",
+      "en": "I’d love to come to the barbecue, but I’ve got something else on that evening.",
+      "ru": "Я бы с удовольствием пришёл на барбекю, но на тот вечер у меня другие планы.",
+      "textSha256": "848eb7fae69c26ef0fe30bd8a3be8aa1ea430a985f7ea518929b452dbfddb398"
+    },
+    "f90684a2200e7d4fda4e": {
+      "word": "I can’t make it then.",
+      "translation": "У меня не получится в это время.",
+      "en": "I can’t make it then, but I could join you for coffee at three.",
+      "ru": "В это время я не смогу, но в три мог бы присоединиться к вам за чашкой кофе.",
+      "textSha256": "00dcf96d4a52fe666a754dfeec434e3541d9c4c849a047f21fb93534b2ada3db"
+    },
+    "892e569924a343f94048": {
+      "word": "I’ll get back to you.",
+      "translation": "Я тебе перезвоню. / Я свяжусь с тобой снова.",
+      "en": "I’ll get back to you as soon as I know how much the repairs will cost.",
+      "ru": "Я свяжусь с вами, как только узнаю, сколько будет стоить ремонт.",
+      "textSha256": "37f09221bce4a581d939ec68db873505a5b700c49458cea16811b17991d7c7a0"
+    },
+    "15bb49e35b30ac84d645": {
+      "word": "pottery",
+      "translation": "керамика",
+      "en": "Most of the pottery in this shop is made by hand in a nearby village.",
+      "ru": "Большую часть керамики в этом магазине делают вручную в соседней деревне.",
+      "textSha256": "85c08d865236010921587c08c5b0dc36abe885a0bdadef8425936d9efae1a528"
+    },
+    "0177c3f14bbe34553c93": {
+      "word": "no abnormal findings",
+      "translation": "без патологии",
+      "en": "The doctor went through the results with me and explained that there were no abnormal findings.",
+      "ru": "Врач вместе со мной разобрал результаты и объяснил, что никаких отклонений не обнаружили.",
+      "textSha256": "6b75ad3b1373225d62c19388ba51506eb861499f23e3657622dd33c0fd3dcc4d"
+    },
+    "3eae9a4fe9c254570877": {
+      "word": "keep me up to date!",
+      "translation": "держи меня в курсе!",
+      "en": "I'm away until Monday, so please keep me up to date!",
+      "ru": "Я в отъезде до понедельника, так что, пожалуйста, держи меня в курсе!",
+      "textSha256": "dcbaaebbf9a6abd8f4de4c9aaa1743ea7089fdb7b3020999513d63a47d2c4525"
+    },
+    "baddf6cca40e6f13b36d": {
+      "word": "keep up to date with",
+      "translation": "следить за чем-то, быть в курсе",
+      "en": "How do you keep up to date with the latest research in your field?",
+      "ru": "Как тебе удаётся следить за последними исследованиями в своей области?",
+      "textSha256": "eea54551413586c73e704bd023f3ba5d0768a5fee9c2540a3428ca34a02e5a03"
+    },
+    "be6975d33674057b1fad": {
+      "word": "cognitive decline",
+      "translation": "снижение когнитивных функций",
+      "en": "The researchers followed the same group for ten years to study early signs of cognitive decline.",
+      "ru": "Исследователи десять лет наблюдали за одной и той же группой людей, чтобы изучить ранние признаки снижения когнитивных функций.",
+      "textSha256": "8ec321fe82295fc367d0c82ca529ba81b0ab58c4715c01b4226ff303119a8e4c"
+    },
+    "2189eaaffd5c87c4c272": {
+      "word": "landfill",
+      "translation": "свалка, полигон отходов",
+      "en": "The path runs past an old landfill that is now covered in wild flowers.",
+      "ru": "Тропа проходит мимо старой свалки, которая теперь вся заросла полевыми цветами.",
+      "textSha256": "0e2a94f84f7f57378b11eb18df612f2e781a68bc013f19095492418ee669623f"
+    },
+    "d1f8eecf427569d8dcd9": {
+      "word": "end up",
+      "translation": "завершить, закончить, оказаться",
+      "en": "We took a wrong turn and ended up back at the station.",
+      "ru": "Мы свернули не туда и снова оказались у вокзала.",
+      "textSha256": "453fb9c903d7ee261f88fb32e041dbdfb0c78de191bce2a2a98f148bb4f997b4"
+    },
+    "033037ec046676888191": {
+      "word": "waste disposal",
+      "translation": "утилизация мусора, избавление от отходов",
+      "en": "The factory cut its waste disposal costs by reusing wooden crates.",
+      "ru": "Завод сократил расходы на утилизацию отходов благодаря повторному использованию деревянных ящиков.",
+      "textSha256": "d0348dc3b5fef6c14e98979cfe1b54c4803dd3ab69947d15fc6aa77f55c1c0b8"
+    },
+    "f8c130ac0b0b136a71eb": {
+      "word": "rubbish disposal",
+      "translation": "утилизация мусора, избавление от отходов",
+      "en": "The campsite has strict rules about rubbish disposal to keep foxes away from the tents.",
+      "ru": "В кемпинге действуют строгие правила утилизации мусора, чтобы лисы не подходили к палаткам.",
+      "textSha256": "8384840304aa88122d8c9ad8908c0a9f285aaf1e387c8f0efdbce1da775fc831"
+    },
+    "52542e3c98a37e70f268": {
+      "word": "at your disposal",
+      "translation": "в вашем распоряжении",
+      "en": "You'll have a car at your disposal for the whole weekend.",
+      "ru": "Все выходные в вашем распоряжении будет машина.",
+      "textSha256": "481b9de797cdb1135ec850a9e1700aa17bee428f962b4c2d1473fb2df66dd6fa"
+    },
+    "975f54900e83898ea551": {
+      "word": "rubbish collection",
+      "translation": "вывоз мусора",
+      "en": "Our next rubbish collection is on Friday, so there's no need to put the bins out tonight.",
+      "ru": "В следующий раз мусор у нас будут вывозить в пятницу, так что сегодня вечером выставлять баки не нужно.",
+      "textSha256": "cdc5e343612c0b48d1d6617c0f7464b981a212077f78c8475497298d211dbda9"
+    },
+    "83ada87ebfdfa7afa684": {
+      "word": "dispose of",
+      "translation": "выбросить, утилизировать, избавиться, разделаться, разобраться",
+      "en": "Where can I safely dispose of these old batteries?",
+      "ru": "Где я могу безопасно утилизировать эти старые батарейки?",
+      "textSha256": "4dc900b92bdb2b1531a9729cb79880cb86e74a0480c98b3cb8ca1c77046ca117"
+    },
+    "01c5b0f225672a703507": {
+      "word": "be disposed to",
+      "translation": "быть склонным, готовым, расположенным",
+      "en": "After hearing both sides of the story, I'm more disposed to believe Anna.",
+      "ru": "Выслушав обе стороны, я больше склонен верить Анне.",
+      "textSha256": "bba78b68e7e1ac3ea6a6356de70d699b113192cbf9ba29b226b6c7975a42d23b"
+    },
+    "2cc8c7fbab46544e8014": {
+      "word": "anger",
+      "translation": "гнев, злость",
+      "en": "I could hear the anger in his voice even though he was speaking quietly.",
+      "ru": "Я слышал злость в его голосе, хотя он говорил тихо.",
+      "textSha256": "621d6bcec12e23cbf6ea8aa1e185a0c2296036e1d476757161e229909a861093"
+    },
+    "0ecccdb6927320fe60a2": {
+      "word": "genetic predisposition",
+      "translation": "генетическая предрасположенность",
+      "en": "The twins took part in a study on genetic predisposition to allergies.",
+      "ru": "Близнецы приняли участие в исследовании генетической предрасположенности к аллергии.",
+      "textSha256": "c482143fb17e45d4c8510f9705eeb8bc8cb2d1d0fec83dbd2c18387629c1082d"
+    },
+    "53297c34f390e24ad2be": {
+      "word": "feel like",
+      "translation": "хотеть; чувствовать себя как/казаться; ощущаться как - на ощупь или о погоде",
+      "en": "Do you feel like going for a walk before dinner?",
+      "ru": "Хочешь прогуляться перед ужином?",
+      "textSha256": "600d14a5c705e416ce917f76b94dae2d27d3971f628ea7f039f3bacb9c904218"
+    },
+    "9597d4eb3d57ca5ac742": {
+      "word": "overflow",
+      "translation": "переполнение, избыток",
+      "en": "We put a bucket under the pipe to catch the overflow from the rainwater tank.",
+      "ru": "Мы поставили под трубу ведро, чтобы собирать лишнюю воду из бака для дождевой воды.",
+      "textSha256": "fc32b2ac589ea7f78ed52cbfbe49ab2fb8e902ee2e4eadfb7aea2d3d95762cce"
+    },
+    "e4454e8a96beaa1ae7d2": {
+      "word": "be bound to",
+      "translation": "наверняка, непременно",
+      "en": "The last train is bound to be crowded after the concert.",
+      "ru": "После концерта последний поезд наверняка будет переполнен.",
+      "textSha256": "622c68436f9905dc906a5e1f9b726ca9c52c2c5128672cdf4027c98545ec24d8"
+    },
+    "9c24fe1ebdb69bb4c61c": {
+      "word": "drastic",
+      "translation": "сильнодействующий (о лекарстве, средстве)",
+      "en": "An old medical textbook described the powder as a drastic purgative.",
+      "ru": "В старом учебнике медицины этот порошок описывался как сильнодействующее слабительное.",
+      "textSha256": "70fce877fb77901caaa3aae9145879ce78c8104e5e9e722ae5d256dbbeba8936"
+    },
+    "d72b1fcae59bd217c2da": {
+      "word": "steady income",
+      "translation": "стабильный доход",
+      "en": "Teaching part-time gives me a steady income while I write my first novel.",
+      "ru": "Пока я пишу свой первый роман, работа преподавателем на полставки даёт мне стабильный доход.",
+      "textSha256": "68528952cf60ff9568d200c965b629b1ddaf02e4ce85be0f5287f837132810f4"
+    },
+    "7fe4127ae8620d956772": {
+      "word": "considerably",
+      "translation": "ощутимо, заметно",
+      "en": "The flat looks considerably bigger now that we've taken out the old sofa.",
+      "ru": "Теперь, когда мы вынесли старый диван, квартира кажется заметно больше.",
+      "textSha256": "880402f69d99707b256891ae9f0840d3dbfd92ce1d92a799b0a2e10944184271"
+    },
+    "44f545f20c97036c5567": {
+      "word": "do without",
+      "translation": "обходиться без чего-либо",
+      "en": "We can do without a car as long as we live near the station.",
+      "ru": "Пока мы живём рядом со станцией, мы можем обходиться без машины.",
+      "textSha256": "0ef6012cf34c91843aa5a47497ec00f92c1547481bcf11d9961cddbab03a1df6"
+    },
+    "7471cd20499001aee176": {
+      "word": "did you?",
+      "translation": "правда? да ты что?",
+      "en": "When I told her I’d won the race, she smiled and said, ‘Did you? That’s brilliant!’",
+      "ru": "Когда я сказал ей, что выиграл забег, она улыбнулась и ответила: «Правда? Как здорово!»",
+      "textSha256": "bc3c1926c584cc1a3cf0503904f5d62c9defb934c429586428289ca61e1abda9"
+    },
+    "9bf3f4dcb9fd20dd1031": {
+      "word": "closely",
+      "translation": "пристально, внимательно",
+      "en": "If you look closely, you can see a tiny boat on the horizon.",
+      "ru": "Если внимательно присмотреться, на горизонте можно разглядеть крошечную лодку.",
+      "textSha256": "59e0013f71c3a15dc69f396f464551f31d0abacf250fd27dc09cb9df94d2d5ad"
+    },
+    "a5cbf460bd771c5e923c": {
+      "word": "secret compartment",
+      "translation": "тайник",
+      "en": "We found a secret compartment under the bottom drawer of the desk.",
+      "ru": "Под нижним ящиком письменного стола мы нашли тайник.",
+      "textSha256": "ba9cc98498d112c4169727a27554c9d8c12a7a876c4682e0c6cf9eecf2389d4d"
+    },
+    "7e23426a606032a4a493": {
+      "word": "for good",
+      "translation": "навсегда, насовсем",
+      "en": "After ten years abroad, my sister has come home for good.",
+      "ru": "Прожив десять лет за границей, моя сестра вернулась домой насовсем.",
+      "textSha256": "f5c5b53552833d7c4988c06a0131c012fdf441b8be3ca37c6ac1bd1a3a22c906"
+    },
+    "fdf56ab04e0b8e3e6dc7": {
+      "word": "release",
+      "translation": "отпустить, освободить",
+      "en": "The police released the driver after checking his alibi.",
+      "ru": "Полиция отпустила водителя после проверки его алиби.",
+      "textSha256": "ab4e3fb176dd8613e5ed12708752f4d9a96d1b3edd4539dbb0a3394cb3264b83"
+    },
+    "6cc174c869a938bdf66f": {
+      "word": "devoted",
+      "translation": "преданный, верный",
+      "en": "Even in the pouring rain, a few devoted fans waited outside the stadium.",
+      "ru": "Даже под проливным дождём несколько преданных болельщиков ждали у стадиона.",
+      "textSha256": "32b5ec6a797055c4cc020262772d9f5543d1c51eeec02ca9dca947668108c196"
+    },
+    "adbe743426849adbbe9a": {
+      "word": "recover",
+      "translation": "обнаружить и вернуть (пропавшее или украденное)",
+      "en": "The police recovered my stolen bike and returned it to me the next day.",
+      "ru": "Полиция нашла мой украденный велосипед и на следующий день вернула его мне.",
+      "textSha256": "0ba47eb63df1f290dfe4b3f4de2d8d2d2282d8e605a24f833364aaa7a22c8cea"
+    },
+    "90255055609fbf7c7925": {
+      "word": "witness to",
+      "translation": "свидетель",
+      "en": "A bus driver was the only witness to the accident.",
+      "ru": "Водитель автобуса оказался единственным свидетелем аварии.",
+      "textSha256": "1563ca13fbe7338a4e0e829ec9afa852349b1a79523cabd87268e871c60a46a0"
+    },
+    "a561d6fd44f0ac7ba93f": {
+      "word": "armed robbery",
+      "translation": "вооруженное ограбление",
+      "en": "The post office closed for a week after an armed robbery.",
+      "ru": "После вооружённого ограбления почтовое отделение закрылось на неделю.",
+      "textSha256": "b3f50bb19980cff9b7f1a227d8ed313914b17d1b0937bef8e0e8694832014319"
+    },
+    "634b0410c265c2aa87f4": {
+      "word": "commit a robbery",
+      "translation": "совершать ограбление",
+      "en": "The two men admitted that they had committed a robbery in Leeds.",
+      "ru": "Оба мужчины признались, что совершили ограбление в Лидсе.",
+      "textSha256": "bf178e70ba4c235d63f9bfeb8ea477e5a1bda219b8220c92e5246275d41aa15c"
+    },
+    "3031f01eb98fbdf70516": {
+      "word": "give evidence",
+      "translation": "давать показания",
+      "en": "The shop assistant was asked to give evidence in court.",
+      "ru": "Продавца попросили дать показания в суде.",
+      "textSha256": "446729f33bba3502f202481812dd4ab017a18db4761877593debb2f53fa8770a"
+    },
+    "6804b744515a2802bd63": {
+      "word": "get a sentence",
+      "translation": "получать приговор",
+      "en": "He got a longer sentence than his brother.",
+      "ru": "Его приговорили к более длительному сроку, чем его брата.",
+      "textSha256": "480c72f331d9618c657007f1c859852f6574a585792cb659d61e0986165e1597"
+    },
+    "fd8978fb7eabb0444d1f": {
+      "word": "serve a sentence",
+      "translation": "отбывать наказание",
+      "en": "She learnt to read while serving a sentence for theft.",
+      "ru": "Она научилась читать, пока отбывала наказание за кражу.",
+      "textSha256": "44020f0af1be9e675811898a69d8d557217a0409b9c1b68d10b4b4022d5f6982"
+    },
+    "0914ddd2384e8b3bde91": {
+      "word": "charge with",
+      "translation": "предъявлять обвинение (в)",
+      "en": "The police charged the accountant with fraud.",
+      "ru": "Полиция предъявила бухгалтеру обвинение в мошенничестве.",
+      "textSha256": "0227f745331d6324facc2a2b60fbf0525e4fed92593cb8a730b81b0d79510118"
+    },
+    "595a233b278e0d46e7df": {
+      "word": "life sentence",
+      "translation": "пожизненное заключение",
+      "en": "The judge gave him a life sentence for murder.",
+      "ru": "Судья приговорил его к пожизненному заключению за убийство.",
+      "textSha256": "3cb9b28387671062e26d5e369799f6d3d8bdeafd1fad420ae1f02b96e3b9248b"
+    },
+    "4addbd7c46dfcd804889": {
+      "word": "bring the case to court",
+      "translation": "доводить дело до суда",
+      "en": "It took the families five years to bring the case to court.",
+      "ru": "Семьям потребовалось пять лет, чтобы довести дело до суда.",
+      "textSha256": "5f6cea99834a02849d90822051df1fb1db982a8e277d53277fd303adc4b27202"
+    },
+    "8ed828575b1ba0392e3f": {
+      "word": "release on bail",
+      "translation": "отпускать под залог",
+      "en": "Both suspects were released on bail later that evening.",
+      "ru": "Позже тем же вечером обоих подозреваемых отпустили под залог.",
+      "textSha256": "47a19716e82bd8873e31d23ed40da25dcc5d3fb26fef8aa63035b017ccc7c379"
+    },
+    "b880b08de4f7e1c61ea2": {
+      "word": "attempted robbery",
+      "translation": "попытка ограбления",
+      "en": "Nobody was hurt during the attempted robbery at the bank.",
+      "ru": "Во время попытки ограбления банка никто не пострадал.",
+      "textSha256": "37ba79b619f9b46a19ab79a1fbb7796a53edaa2d8b7b068da16e0e78b7e14b3d"
+    },
+    "b5a75d1a24d85ab84aee": {
+      "word": "go on trial for",
+      "translation": "идти под суд (за)",
+      "en": "The former mayor will go on trial for bribery next month.",
+      "ru": "В следующем месяце бывший мэр пойдёт под суд за взяточничество.",
+      "textSha256": "b681964deffca1ae4199c34284bd835bf20239085d6db88d991be7eb129e0395"
+    },
+    "846b5f599195d2adcb42": {
+      "word": "sentence to",
+      "translation": "приговаривать (к)",
+      "en": "The court sentenced him to two years in prison.",
+      "ru": "Суд приговорил его к двум годам лишения свободы.",
+      "textSha256": "2a43fc67e97f76b2113f818cd5086d28cc2ce7668b8e3a5046b805a456b2a8d5"
+    },
+    "e5ccf8e6de2f70488403": {
+      "word": "fine for",
+      "translation": "штрафовать (за)",
+      "en": "I was fined for parking in a bus lane.",
+      "ru": "Меня оштрафовали за парковку на автобусной полосе.",
+      "textSha256": "65c02874140a0dad0566dd325be3f4deeb0aa5bb03c01d098e3afc99d17b54b7"
+    },
+    "fe83297ee41131640e8a": {
+      "word": "evade arrest",
+      "translation": "избегать ареста",
+      "en": "The suspect managed to evade arrest for nearly a year.",
+      "ru": "Подозреваемому почти год удавалось избегать ареста.",
+      "textSha256": "d2bd981865ca8df7d0cdd96670b04c7e681685e4665400bc5f25004c608dec89"
+    },
+    "acf3adb80c1204dc56ec": {
+      "word": "suspect",
+      "translation": "подозревать",
+      "en": "I suspect someone used my desk while I was away.",
+      "ru": "Подозреваю, что в моё отсутствие кто-то пользовался моим столом.",
+      "textSha256": "1ca178470495b8ef336737c7d8d1d73a612b01c0f9ac95106a10e34160a698c5"
+    },
+    "ec9cddf5a0900299f08d": {
+      "word": "witness",
+      "translation": "быть свидетелем",
+      "en": "The police are asking anyone who witnessed the crash to get in touch.",
+      "ru": "Полиция просит всех, кто стал свидетелем аварии, связаться с ней.",
+      "textSha256": "43dee9bb3a358036ab9b19d824467809e7bb189372c990761b71889e7323ded0"
+    },
+    "1867e753b17bc7745459": {
+      "word": "take to court",
+      "translation": "подавать в суд, возбуждать судебное разбирательство",
+      "en": "We took our landlord to court when he refused to return our deposit.",
+      "ru": "Мы подали в суд на хозяина квартиры, когда он отказался вернуть нам залог.",
+      "textSha256": "39e2845805757b4b4c87a3a1503435e142d266b49311c6bf49dee090cc867c6b"
     }
   }
 }
