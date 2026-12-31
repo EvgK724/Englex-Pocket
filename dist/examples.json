@@ -60597,6 +60597,13 @@
       "en": "We took our landlord to court when he refused to return our deposit.",
       "ru": "Мы подали в суд на хозяина квартиры, когда он отказался вернуть нам залог.",
       "textSha256": "39e2845805757b4b4c87a3a1503435e142d266b49311c6bf49dee090cc867c6b"
+    },
+    "15e8d5f445dd56136cd7": {
+      "word": "make do with something",
+      "translation": "обойтись тем, что есть, когда нужный или предпочтительный вариант недоступен",
+      "en": "Our oven broke down, so we had to make do with a microwave for a week.",
+      "ru": "У нас сломалась духовка, поэтому целую неделю нам пришлось обходиться микроволновкой.",
+      "textSha256": "53379fcf15195c5fb6139fe1f2b97779401187091781b11630270213c3247651"
     }
   }
 }
